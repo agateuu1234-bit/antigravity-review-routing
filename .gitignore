@@ -1,0 +1,10 @@
+# Local tool/workspace artifacts and validation logs
+.orca/
+review-routing-validation-report.md
+
+# OS / Python / Secrets
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
