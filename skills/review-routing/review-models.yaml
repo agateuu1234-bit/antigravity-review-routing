@@ -1,6 +1,6 @@
 # Coordinator manifest; not native OMP configuration.
 # Candidate IDs/efforts require local verification; Astra Max is a proposed setting.
-version: '1.6.1'
+version: '1.7.0'
 main_agent: Antigravity
 review_engine:
   executable: omp
@@ -34,8 +34,8 @@ quota_pools:
 # Prefer Codex over Kimi to reserve Kimi quota for daily work.
 # Each selection attempts a quota pool at most once, including across tiers.
 # Re-evaluate availability on each new round; do not persist quota exclusions.
-# Escalation is for newly identified risk or unresolved material disputes only.
-# The special L3 profile is not a regular fallback. Follow SKILL.md for round limits.
+# Escalation is for newly identified risk, unresolved material disputes, or evidenced repair stagnation.
+# The special L3 profile is for exceptional disputes or persistent stagnation, not regular fallback. Follow SKILL.md for round limits.
 review_tiers:
   L1:
     candidates: [go_deepseek_v41_flash, codex_luna_low, kimi_k28_low]
