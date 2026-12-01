@@ -11,7 +11,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 - Implement the minimum code needed for the request.
 - Avoid speculative features, single-use abstractions, unrequested configurability, and handling impossible scenarios.
-- Simplify unnecessarily complex implementations.
+- Keep complexity proportional to actual requirements and risks. Before patching a complex mechanism, reconsider its necessity; prefer elimination or simplification.
 
 ## 3. Surgical Changes
 
@@ -24,7 +24,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 - Define measurable acceptance criteria before implementation.
 - For multi-step tasks, outline a brief plan with a verification check per step.
 - Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
-- Iterate until verified, subject to the review limits below. Report blockers and unverified results honestly.
+- Iterate until verified, subject to `review-routing` limits. Report blockers and unverified results honestly.
 
 ## Workflow & Project Governance
 
