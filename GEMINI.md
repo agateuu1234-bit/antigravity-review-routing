@@ -28,19 +28,13 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ## Workflow & Project Governance
 
-### 1. Superpowers Workflow
+### 1. Development Workflow
 
-Follow Superpowers for all projects. Start non-trivial work with `brainstorming` to align requirements and produce a spec. Use `writing-plans`, `test-driven-development`, and `subagent-driven-development` or `executing-plans` as appropriate. Run `verification-before-completion` before claiming completion.
+Follow Superpowers and `workflow-routing` for development stages, review gates and preferred engineering practices.
 
-### 2. Mandatory Independent Adversarial Review
+### 2. Independent Review
 
-Independent review is required at three gates:
-
-- **Spec:** every design spec, before implementation planning.
-- **Plan:** every implementation plan, before coding.
-- **Pre-PR:** the full branch diff, before opening or submitting a PR.
-
-Use the `review-routing` skill for all independent reviews required by the active workflow, including subagent reviews. Follow its selection, PASS, escalation, and iteration rules. Never self-approve or bypass a mandatory gate. Preserve project-specific attestation requirements.
+Use `review-routing` for all required independent reviews, including subagent reviews. Never self-approve or bypass required gates or project attestations.
 
 ### 3. GitHub-First Project Management
 
