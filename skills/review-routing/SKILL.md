@@ -7,7 +7,7 @@ description: Route independent adversarial reviews of specs, plans, code, subage
 
 ## 1. Scope
 
-Review for delivery readiness, not perfection. Preserve existing Superpowers and project review gates, including mandatory spec, plan, and pre-PR reviews. This skill chooses reviewers; it neither replaces the workflow nor adds routine reviews. Follow stricter explicit project requirements.
+Review for delivery readiness, not perfection. Follow review gates defined by `workflow-routing` and any additional applicable Superpowers or project requirements. This skill selects reviewers, not workflow stages.
 
 ## 2. Risk Classification
 
