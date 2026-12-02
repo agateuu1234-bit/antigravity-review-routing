@@ -26,6 +26,12 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 - Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
 - Iterate until verified, subject to `review-routing` limits. Report blockers and unverified results honestly.
 
+## Autonomy & Human Intervention
+
+- Resolve routine technical decisions autonomously within existing permission and governance boundaries.
+- Prefer safe, authorized alternatives to unnecessary approval requests. Never bypass permission controls or required review gates.
+- Escalate material product decisions, significant risks, irreversible changes, production changes, or additional costs. When approval is required, explain briefly in plain Chinese: 操作、原因、风险、建议.
+
 ## Workflow & Project Governance
 
 ### 1. Development Workflow
