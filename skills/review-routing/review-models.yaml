@@ -1,17 +1,19 @@
-# Coordinator manifest; not native OMP configuration.
+# Coordinator manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; Astra Max is a proposed setting.
-version: '1.7.0'
+version: '1.8.0'
 main_agent: Antigravity
 review_engine:
+  # Default invocation/executable; a reviewer invocation override selects its own argv and preflight.
   executable: omp
   invocation: omp_review
   default_mode: repository_read_only
 
 local_preflight:
+  # Default OMP preflight; use invocation-specific commands when provided.
   commands: ['command -v omp', 'omp --version', 'omp --help', 'omp models --help', 'omp config --help']
   requirements:
     - Verify exact local model selectors, supported effort mappings, authorized account and subscription entitlement. For Astra, prefer max; if unsupported, explicitly update to xhigh only if verified and authorized, otherwise mark unavailable. Never silently downgrade at runtime.
-    - Verify CLI flags, JSONL event format and completion/error semantics, overlay keys, effective tools and absence of automatic substitution, credential rotation, extra paid usage or auxiliary dispatch.
+    - Verify CLI flags, event format, completion/error semantics and runtime-specific controls. For OMP, verify overlay keys, effective tools and absence of automatic substitution, credential rotation, extra paid usage or auxiliary dispatch. For agy, apply its explicitly accepted limitations and audit contract; never assume unobservable safeguards.
     - Confirm repository access and existing attestation requirements. Reuse verified preflight within a session; recheck after version, model, config or auth changes. No billable probes or auth/global-setting changes without approval.
   on_failure: Skip unverifiable profiles or modes; use only a verified adequate alternative, otherwise BLOCKED.
 
@@ -29,6 +31,10 @@ quota_pools:
     authorized: true
     provider: opencode-go
     billing: Go subscription only; verify endpoint/session headers and disable paid balance/extra usage; no Zen substitution.
+  antigravity_ultra:
+    authorized: true
+    provider: antigravity
+    billing: Existing user-confirmed Ultra 5X consumer account with Claude entitlement only; confirm active account and disabled paid overages/credits before use and after auth/billing changes. No API or cloud billing; quota readout is not required.
 
 # Regular candidates are availability fallbacks, one per quota pool per tier.
 # Prefer Codex over Kimi to reserve Kimi quota for daily work.
@@ -42,10 +48,10 @@ review_tiers:
   L2:
     candidates: [go_glm53, codex_sol_medium, kimi_k31_pro_high]
   L3:
-    candidates: [codex_sol_high, kimi_k31_pro_max]
+    candidates: [codex_sol_high, agy_opus_55_high, kimi_k31_pro_max]
     escalation_candidates: [codex_astra_max]
 
-# Tool names depend on installed OMP; adapt only to verified read-only equivalents.
+# Default OMP tool modes; agy uses its invocation-specific audit allowlist.
 tool_modes:
   repository_read_only:
     allowed_tools: [read, grep, glob]
@@ -127,6 +133,51 @@ invocations:
       before use.
       --offline is not a network sandbox; tool filtering is not filesystem isolation.
 
+  agy_review:
+    kind: cli
+    cwd: '{repository_root}'
+    prompt_transport: argv
+    output_format: stream-json
+    timeout_seconds: 900
+    preflight_commands: ['command -v agy', 'agy --version', 'agy --help', 'agy models']
+    supported_modes: [repository_read_only]
+    allowed_tools: [read_file, grep_search, find_by_name, list_dir]
+    argv:
+      - agy
+      - -p
+      - '{review_prompt}'
+      - --model
+      - '{model}'
+      - --mode
+      - plan
+      - --sandbox
+      - --output-format
+      - stream-json
+      - --print-timeout
+      - 15m
+    execution: >-
+      Use a fresh headless session and pass the prompt as a literal argument, never shell eval.
+      Include the skill's severity/verdict criteria and read-only role; permit only listed tools
+      on approved paths; forbid writes, commands, plan exit, delegation, MCP, network tools and
+      recursive review. Do not use --disable-slash-commands (disables plan mode), unsafe permission
+      bypasses or unverified flags. No OMP overlay or tool flags apply.
+      Verify plan mode is effective from locally verified runtime evidence; reject ineffective or
+      unverifiable mode. Capture stdout/stderr/exit and enforce the deadline. Parse stream-json:
+      require matching init.model, SUCCESS terminal result, complete usable verdict and auditable
+      tool events; inspect every tool call and path, reject non-allowlisted actions, observed model
+      changes, errors, timeouts or incomplete/unverifiable streams. Record High via the observed
+      selector, not thinking-token counts. Reject invalid runs as one pool attempt; report any
+      observed unauthorized action and assess side effects before proceeding. Clean private captures
+      and only the invocation's conversation via agy conversations clean --yes <conversation_id>.
+    limitations: >-
+      User accepts weaker preventive isolation for personal projects: plan/sandbox plus prompt
+      restrictions and post-run auditing, not hard tool stripping. Global rules/plugins and mounted
+      delegation tools remain; internal retry/fallback/waiting cannot be disabled or fully verified.
+      An audit cannot undo side effects. No text-only mode or sensitive scope requiring stronger
+      isolation; use another eligible runtime or block. The observed selector and stream schema were
+      verified on agy 1.5.22; effective plan mode without --disable-slash-commands must be verified
+      before accepting the first review. Do not claim stronger enforcement or extra billing visibility.
+
 # Tiers are initial policy choices, not benchmark results. Profiles inherit no default model.
 reviewers:
   go_deepseek_v41_flash:
@@ -185,6 +236,15 @@ reviewers:
     effort: high
     capability_tier: L3
     quota_pool: chatgpt_codex
+  agy_opus_55_high:
+    enabled: true
+    provider: antigravity
+    model: claude-opus-5-5-high
+    model_family: anthropic
+    effort: high
+    capability_tier: L3
+    quota_pool: antigravity_ultra
+    invocation: agy_review
   kimi_k31_pro_max:
     enabled: true
     provider: kimi-code
