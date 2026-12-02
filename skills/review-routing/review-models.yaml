@@ -1,6 +1,6 @@
 # Coordinator manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; Astra Max is a proposed setting.
-version: '1.8.0'
+version: '1.8.1'
 main_agent: Antigravity
 review_engine:
   # Default invocation/executable; a reviewer invocation override selects its own argv and preflight.
@@ -51,7 +51,7 @@ review_tiers:
     candidates: [codex_sol_high, agy_opus_55_high, kimi_k31_pro_max]
     escalation_candidates: [codex_astra_max]
 
-# Default OMP tool modes; agy uses its invocation-specific audit allowlist.
+# Default OMP tool modes; agy uses ro-reviewer (`read_file`-only) with stream-json auditing.
 tool_modes:
   repository_read_only:
     allowed_tools: [read, grep, glob]
@@ -139,11 +139,13 @@ invocations:
     prompt_transport: argv
     output_format: stream-json
     timeout_seconds: 900
-    preflight_commands: ['command -v agy', 'agy --version', 'agy --help', 'agy models']
+    preflight_commands: ['command -v agy', 'agy --version', 'agy --help', 'agy models', 'agy agents']
     supported_modes: [repository_read_only]
-    allowed_tools: [read_file, grep_search, find_by_name, list_dir]
+    allowed_tools: [read_file]
     argv:
       - agy
+      - --agent
+      - ro-reviewer
       - -p
       - '{review_prompt}'
       - --model
@@ -156,27 +158,40 @@ invocations:
       - --print-timeout
       - 15m
     execution: >-
-      Use a fresh headless session and pass the prompt as a literal argument, never shell eval.
-      Include the skill's severity/verdict criteria and read-only role; permit only listed tools
-      on approved paths; forbid writes, commands, plan exit, delegation, MCP, network tools and
-      recursive review. Do not use --disable-slash-commands (disables plan mode), unsafe permission
-      bypasses or unverified flags. No OMP overlay or tool flags apply.
-      Verify plan mode is effective from locally verified runtime evidence; reject ineffective or
-      unverifiable mode. Capture stdout/stderr/exit and enforce the deadline. Parse stream-json:
-      require matching init.model, SUCCESS terminal result, complete usable verdict and auditable
-      tool events; inspect every tool call and path, reject non-allowlisted actions, observed model
-      changes, errors, timeouts or incomplete/unverifiable streams. Record High via the observed
-      selector, not thinking-token counts. Reject invalid runs as one pool attempt; report any
-      observed unauthorized action and assess side effects before proceeding. Clean private captures
-      and only the invocation's conversation via agy conversations clean --yes <conversation_id>.
+      Requires `agents/ro-reviewer.md` symlinked at `~/.gemini/config/agents/ro-reviewer.md`
+      and listed by `agy agents`. Pass the prompt as a literal argument, never shell eval.
+      Include the skill's severity/verdict criteria, read-only role, and exact target artifact,
+      changed-file, dependency, and test file paths (never dump the entire repository into the
+      prompt or add automated file-discovery tooling). Direct the reviewer to inspect via
+      `read_file` and return INSUFFICIENT (never an unsupported PASS) if essential evidence
+      cannot be located from those paths and imports. Forbid writes, commands, plan exit,
+      delegation, MCP, network tools, and recursive review. Do not use `--disable-slash-commands`
+      (disables plan mode), unsafe permission bypasses, or unverified flags. No OMP overlay or
+      tool flags apply. Verify plan mode (`init.expanded_commands` includes `plan`),
+      `init.agent == "ro-reviewer"`, `init.model`, terminal `result.status == "SUCCESS"`, and
+      a complete usable verdict; treat `init.tools` as a static enum, not the live callable schema.
+      Inspect every tool call and path, reject any tool outside `allowed_tools` (including
+      unexpected `manage_task`, `run_command`, write, delegation, or workflow calls), observed model
+      changes, errors, timeouts, or incomplete/unverifiable streams. Record High via the observed
+      selector, not thinking-token counts. Reject invalid runs as one pool attempt while preserving
+      existing round budgets; report any observed unauthorized action and assess side effects
+      before proceeding. Clean private captures and only the invocation's conversation via
+      `agy conversations clean --yes <conversation_id>`.
     limitations: >-
-      User accepts weaker preventive isolation for personal projects: plan/sandbox plus prompt
-      restrictions and post-run auditing, not hard tool stripping. Global rules/plugins and mounted
-      delegation tools remain; internal retry/fallback/waiting cannot be disabled or fully verified.
-      An audit cannot undo side effects. No text-only mode or sensitive scope requiring stronger
-      isolation; use another eligible runtime or block. The observed selector and stream schema were
-      verified on agy 1.5.22; effective plan mode without --disable-slash-commands must be verified
-      before accepting the first review. Do not claim stronger enforcement or extra billing visibility.
+      User accepts weaker preventive isolation for personal projects: `ro-reviewer` uses
+      `excludeDefaultComponents: true`, `inheritMcp: false`, and `tools: [read_file]` to
+      structurally exclude `run_command`, file writes/edits, delegation, and `run_workflow` in
+      `agy` 1.5.22; any residual runtime tool such as `manage_task` stays blocked by post-run
+      `stream-json` audit rejection (`allowed_tools: [read_file]`).
+      Legacy `grep_search`, `find_by_name`, and `list_dir` are non-callable in `agy` 1.5.22 CLI
+      even when declared on a custom agent, so `agy_review` relies on `read_file` plus
+      coordinator-supplied paths (falling back to INSUFFICIENT when critical files remain
+      unlocatable). `--mode plan` / `--sandbox` prompts and post-run auditing cannot undo side
+      effects; internal retry/fallback/waiting cannot be disabled or fully verified via CLI.
+      No `text_only` mode or sensitive isolation scope; use OMP or block instead. Observed
+      selector, agent schema stripping, and stream schema were verified on `agy` 1.5.22; verify
+      effective plan mode and `ro-reviewer` discovery before accepting reviews. Do not claim
+      stronger enforcement or extra billing visibility.
 
 # Tiers are initial policy choices, not benchmark results. Profiles inherit no default model.
 reviewers:
