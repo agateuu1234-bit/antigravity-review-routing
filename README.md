@@ -21,7 +21,7 @@ Global Antigravity governance rules (`GEMINI.md`) and shared routing/quality ski
 
 ## Overview
 
-- **`GEMINI.md`**: Enforces concise engineering discipline, delegates stage/gate selection to Superpowers + `workflow-routing`, applies `engineering-quality`, routes all required independent reviews through `review-routing`, and preserves GitHub-first rules.
+- **`GEMINI.md`**: Enforces concise engineering discipline, sets Superpowers as methodology with `workflow-routing` governing stage selection and overrides, applies `engineering-quality`, routes all required independent reviews through `review-routing`, and preserves GitHub-first rules.
 - **`skills/engineering-quality/SKILL.md`**: Applies proportionate KISS/YAGNI/DRY/SOLID design, boundary validation, behavior-focused testing, and complexity/maintainability checks within existing stages without adding new gates.
 - **`skills/workflow-routing/SKILL.md`**: Classifies development tasks into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)**; defines MUST/OPTIONAL stage gates, `SHOULD` engineering practices, dynamic escalation without budget resets, and Superpowers precedence.
 - **`skills/review-routing/SKILL.md`**: Routes reviews by risk, complexity, and verifiability across **L1 (Lightweight)**, **L2 (Deep)**, and **L3 (Flagship)** tiers; enforces heterogeneous model families, read-only review policy, 3-round soft / 6-round automatic / 8-round maximum per-gate budgets (one user-authorized extension), and evidence-based resolution.
