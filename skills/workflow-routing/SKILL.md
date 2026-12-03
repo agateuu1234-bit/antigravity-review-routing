@@ -47,6 +47,8 @@ Default to the following when applicable. Deviate for concrete task constraints,
 - `dispatching-parallel-agents`: parallelize independent tasks safely; avoid overlapping writes and respect dependencies.
 - `systematic-debugging`: reproduce failures and address root causes, not speculative fixes.
 
+Apply `engineering-quality` at the relevant design, implementation and existing verification stages, proportionate to risk and change scope. Run applicable project quality checks and provide relevant results to the existing independent review; no additional gate or routine artifact is required.
+
 Choose other skills as needed; follow native requirements. Do not fabricate tool use, use read-only OMP reviewers as implementers, or compromise reviewer independence or permissions.
 
 ## 5. Reassessment and Review

@@ -15,7 +15,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ## 3. Surgical Changes
 
-- Change only what the request requires. Match existing style; avoid unrelated refactoring, formatting, and cleanup.
+- Change only what the request requires. Match existing style; refactor affected code when necessary for maintainability; avoid unrelated refactoring, formatting, and cleanup.
 - Remove unused code introduced by your changes. Mention unrelated dead code rather than deleting it.
 - Every changed line should serve the requested task.
 
@@ -41,7 +41,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ### 1. Development Workflow
 
-Follow Superpowers and `workflow-routing` for development stages, review gates and preferred engineering practices.
+Follow Superpowers and `workflow-routing` for development stages and review gates; apply `engineering-quality` to design, code, tests and verification as relevant.
 
 ### 2. Independent Review
 

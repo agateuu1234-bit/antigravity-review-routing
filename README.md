@@ -1,6 +1,6 @@
 # antigravity-review-routing
 
-Global Antigravity governance rules (`GEMINI.md`) and shared routing skills (`skills/workflow-routing/`, `skills/review-routing/`).
+Global Antigravity governance rules (`GEMINI.md`) and shared routing/quality skills (`skills/workflow-routing/`, `skills/review-routing/`, `skills/engineering-quality/`).
 
 ## Structure
 
@@ -10,6 +10,8 @@ Global Antigravity governance rules (`GEMINI.md`) and shared routing skills (`sk
 ├── agents/
 │   └── ro-reviewer.md                     # Read-only custom agy reviewer agent (excludeDefaultComponents, read_file-only)
 └── skills/
+    ├── engineering-quality/
+    │   └── SKILL.md                       # Proportionate design, refactoring, test & verification practices
     ├── workflow-routing/
     │   └── SKILL.md                       # Adaptive workflow routing (W1/W2/W3 stages, gates & practices)
     └── review-routing/
@@ -19,7 +21,8 @@ Global Antigravity governance rules (`GEMINI.md`) and shared routing skills (`sk
 
 ## Overview
 
-- **`GEMINI.md`**: Enforces concise engineering discipline, delegates stage/gate selection to Superpowers + `workflow-routing`, routes all required independent reviews through `review-routing`, and preserves GitHub-first rules.
+- **`GEMINI.md`**: Enforces concise engineering discipline, delegates stage/gate selection to Superpowers + `workflow-routing`, applies `engineering-quality`, routes all required independent reviews through `review-routing`, and preserves GitHub-first rules.
+- **`skills/engineering-quality/SKILL.md`**: Applies proportionate KISS/YAGNI/DRY/SOLID design, boundary validation, behavior-focused testing, and complexity/maintainability checks within existing stages without adding new gates.
 - **`skills/workflow-routing/SKILL.md`**: Classifies development tasks into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)**; defines MUST/OPTIONAL stage gates, `SHOULD` engineering practices, dynamic escalation without budget resets, and Superpowers precedence.
 - **`skills/review-routing/SKILL.md`**: Routes reviews by risk, complexity, and verifiability across **L1 (Lightweight)**, **L2 (Deep)**, and **L3 (Flagship)** tiers; enforces heterogeneous model families, read-only review policy, 3-round soft / 6-round automatic / 8-round maximum per-gate budgets (one user-authorized extension), and evidence-based resolution.
 - **`agents/ro-reviewer.md`**: Defines the declarative `agy` read-only custom reviewer (`excludeDefaultComponents: true`, `inheritMcp: false`, `tools: [read_file]`), structurally excluding `run_command`, writes/edits, delegation, and workflows.
@@ -33,12 +36,13 @@ Global Antigravity governance rules (`GEMINI.md`) and shared routing skills (`sk
 
 ## Local Installation (Symlink Sync)
 
-Keep `~/.gemini/config/skills/workflow-routing`, `~/.gemini/config/skills/review-routing`, and `~/.gemini/config/agents` as real directories (so directory-scanning loaders do not skip symlinked directories). Symlink the skills and custom agents before linking `GEMINI.md`:
+Keep `~/.gemini/config/skills/engineering-quality`, `~/.gemini/config/skills/workflow-routing`, `~/.gemini/config/skills/review-routing`, and `~/.gemini/config/agents` as real directories (so directory-scanning loaders do not skip symlinked directories). Symlink the skills and custom agents before linking `GEMINI.md`:
 
 ```bash
 REPO_DIR="$(pwd)"
 
-mkdir -p "$HOME/.gemini/config/skills/workflow-routing" "$HOME/.gemini/config/skills/review-routing" "$HOME/.gemini/config/agents"
+mkdir -p "$HOME/.gemini/config/skills/engineering-quality" "$HOME/.gemini/config/skills/workflow-routing" "$HOME/.gemini/config/skills/review-routing" "$HOME/.gemini/config/agents"
+ln -sfn "$REPO_DIR/skills/engineering-quality/SKILL.md" "$HOME/.gemini/config/skills/engineering-quality/SKILL.md"
 ln -sfn "$REPO_DIR/skills/workflow-routing/SKILL.md" "$HOME/.gemini/config/skills/workflow-routing/SKILL.md"
 ln -sfn "$REPO_DIR/skills/review-routing/SKILL.md" "$HOME/.gemini/config/skills/review-routing/SKILL.md"
 ln -sfn "$REPO_DIR/skills/review-routing/review-models.yaml" "$HOME/.gemini/config/skills/review-routing/review-models.yaml"
