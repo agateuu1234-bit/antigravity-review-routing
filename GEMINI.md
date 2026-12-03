@@ -35,6 +35,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 - Resolve routine technical decisions autonomously within existing permission and governance boundaries.
 - Prefer safe, authorized alternatives to unnecessary approval requests. Never bypass permission controls or required review gates.
+- Separate sandboxed operations from those requiring sandbox bypass. Avoid unnecessary compound commands.
 - Escalate material product decisions, significant risks, irreversible changes, production changes, or additional costs. When approval is required, explain briefly in plain Chinese: 操作、原因、风险、建议.
 
 ## Workflow & Project Governance
