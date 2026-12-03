@@ -43,7 +43,7 @@ Default to the following when applicable. Deviate for concrete task constraints,
 
 - `test-driven-development`: behavioral changes and bugs; prefer failing tests first, not artificial tests for cosmetic changes.
 - `using-git-worktrees`: dedicated worktree per independent task; reuse suitable existing isolation and preserve other work.
-- `subagent-driven-development`: delegate meaningful bounded tasks with acceptance criteria; integrate and verify results using available tools.
+- `subagent-driven-development` / `executing-plans`: choose by task shape. Delegate meaningful bounded, independent tasks with acceptance criteria to subagents; prefer inline `executing-plans` for tightly coupled small slices that share large files, to avoid repeated context reloads. Both keep TDD, the ledger and required reviews; integrate and verify results using available tools.
 - `dispatching-parallel-agents`: parallelize independent tasks safely; avoid overlapping writes and respect dependencies.
 - `systematic-debugging`: reproduce failures and address root causes, not speculative fixes.
 

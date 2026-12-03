@@ -26,6 +26,11 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 - Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
 - Iterate until verified, subject to `review-routing` limits. Report blockers and unverified results honestly.
 
+## 5. Resource & Context Discipline (Antigravity)
+
+- Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
+- Default practices, not hard limits: locate code in large files with search and read targeted ranges when full context is unnecessary; keep routine command and test output concise; at natural task boundaries, resume from Spec, Plan, progress ledger and Git history without adding user steps. Never drop required tests, reviews or quality standards.
+
 ## Autonomy & Human Intervention
 
 - Resolve routine technical decisions autonomously within existing permission and governance boundaries.
