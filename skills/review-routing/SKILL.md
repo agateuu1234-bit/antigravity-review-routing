@@ -33,14 +33,14 @@ Read `review-models.yaml` beside this skill; it is a coordinator manifest, not n
 
 Provide the minimum sufficient context: review stage, requirements, acceptance criteria, artifact and revision (full required scope initially), relevant repository context, constraints, interfaces and verification evidence. Before invoking, ensure required artifacts, revisions and evidence are accessible through permitted tools or supplied directly. Avoid anchoring the reviewer with the author's confidence or preferred verdict; include earlier findings only for follow-up or dispute resolution.
 
-Ask the reviewer to challenge assumptions, inspect relevant execution paths, identify material defects and omissions, and assess verification. Request severity, location, evidence, impact, practical recommendation, and one verdict. Apply the stage criteria and follow-up scope below. Require a concrete consequence for each blocker; do not manufacture findings, demand textual perfection or expand scope for optional improvements. Request a concise verdict and findings; The configured runtime supplies a JSON/JSONL event stream, so no model-generated JSON schema is required. The reviewer must return findings or request evidence, never invoke another reviewer. For INSUFFICIENT, identify the missing evidence or unresolved material issue; do not infer capability from confidence or number of findings.
+Ask the reviewer to challenge assumptions, inspect relevant execution paths, identify material defects and omissions, and assess verification. Apply `engineering-quality` proportionately: challenge unnecessary scope, abstractions and defenses; assess architecture, coupling, complexity regressions, behavior-focused tests and available static analysis evidence. Supply the relevant criteria and evidence in the review prompt; do not require access outside approved project files. Metric violations alone do not establish a blocker unless required by project rules; justify material maintainability risks with evidence. Request severity, location, evidence, impact, practical recommendation, and one verdict. Apply the stage criteria and follow-up scope below. Require a concrete consequence for each blocker; do not manufacture findings, demand textual perfection or expand scope for optional improvements. Request a concise verdict and findings; The configured runtime supplies a JSON/JSONL event stream, so no model-generated JSON schema is required. The reviewer must return findings or request evidence, never invoke another reviewer. For INSUFFICIENT, identify the missing evidence or unresolved material issue; do not infer capability from confidence or number of findings.
 
 ## 4. Verdict, Resolution and Termination
 
 | Severity | Definition | Blocks by default |
 | --- | --- | --- |
 | Critical | Severe security risk, data loss, critical failure or unacceptable risk. | Yes |
-| Major | Material defect, unmet requirement, significant regression or correctness issue. | Yes |
+| Major | Material defect, unmet requirement, significant regression (including maintainability) or correctness issue. | Yes |
 | Minor | Localized low-impact defect or maintainability concern. | No |
 | Suggestion | Optional improvement, style preference, equivalent design or speculative optimization. | No |
 
