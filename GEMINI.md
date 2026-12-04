@@ -42,7 +42,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ### 1. Development Workflow
 
-Follow Superpowers and `workflow-routing` for development stages and review gates; apply `engineering-quality` to design, code, tests and verification as relevant.
+Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 
 ### 2. Independent Review
 

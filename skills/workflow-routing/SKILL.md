@@ -7,7 +7,7 @@ description: Select development stages and review gates when starting or resumin
 
 ## 1. Scope
 
-Apply to development changes, not read-only queries. Select the minimum sufficient workflow. Respect user instructions, stricter project requirements and actual skill prerequisites. This skill determines required stages; native Superpowers skills determine their execution. Default skill sequencing alone does not make optional stages mandatory. Use established requirements and design decisions as inputs; never fabricate artifacts or approvals. Resolve or report genuine conflicts; do not edit native skills.
+Apply to development changes, not read-only queries. Select the minimum sufficient workflow. Respect user instructions, stricter project requirements, permissions and genuine technical prerequisites. Under GEMINI.md, this skill selects stages and preferred practices; native Superpowers governs their execution except for explicit routing overrides. A skipped optional stage is not reinstated solely by a native hard gate, mandatory default prerequisite or next-skill transition. Reuse established requirements and design decisions; if a genuine prerequisite is missing, resolve it before proceeding. Never fabricate artifacts or approvals or waive material user decisions. Resolve or report remaining conflicts; do not edit native skills.
 
 ## 2. Classification
 
@@ -30,7 +30,7 @@ Briefly state the level, reason and required gates in the existing task context.
 | `verification-before-completion` | MUST | MUST | MUST |
 | Independent Pre-PR Review | MUST | MUST | MUST |
 
-MUST = required; OPTIONAL = coordinator decides. Apply these independent gates at every level:
+MUST = required; OPTIONAL = coordinator decides. If brainstorming is selected, follow its design and approval requirements and associated spec/plan steps unless explicitly and validly omitted by this routing; never omit a required stage or material approval. Apply these independent gates at every level:
 - Spec Review for every formal spec before implementation planning.
 - Plan Review for every formal plan before coding.
 - Pre-PR Review of the full branch diff before opening/submitting any PR. If no PR is being opened, this gate remains pending, not waived.
@@ -39,7 +39,7 @@ Re-review materially revised artifacts. Brief acceptance checklists, investigati
 
 ## 4. Preferred Engineering Practices (SHOULD, all levels)
 
-Default to the following when applicable. Deviate for concrete task constraints, unavailable capabilities or disproportionate overhead, not convenience or W level. No routine exception log required.
+Default to the following when applicable; this explicit SHOULD policy overrides stricter native defaults for selecting these practices, including TDD and delegation. Deviate for concrete task constraints, unavailable capabilities or disproportionate overhead, not convenience or W level. Preserve required behavioral verification and project rules. No routine exception log required.
 
 - `test-driven-development`: behavioral changes and bugs; prefer failing tests first, not artificial tests for cosmetic changes.
 - `using-git-worktrees`: dedicated worktree per independent task; reuse suitable existing isolation and preserve other work.
@@ -47,9 +47,9 @@ Default to the following when applicable. Deviate for concrete task constraints,
 - `dispatching-parallel-agents`: parallelize independent tasks safely; avoid overlapping writes and respect dependencies.
 - `systematic-debugging`: reproduce failures and address root causes, not speculative fixes.
 
-Apply `engineering-quality` at the relevant design, implementation and existing verification stages, proportionate to risk and change scope. Run applicable project quality checks and provide relevant results to the existing independent review; no additional gate or routine artifact is required.
+Apply `engineering-quality` during design and implementation as relevant. For material code changes, complete its applicable quality verification during the required verification stage before Pre-PR Review; supply findings, regression assessment and justified omissions to the reviewer. No additional gate or routine artifact is required.
 
-Choose other skills as needed; follow native requirements. Do not fabricate tool use, use read-only OMP reviewers as implementers, or compromise reviewer independence or permissions.
+Choose other skills as needed; follow native requirements subject to the explicit overrides above. Do not fabricate tool use, use read-only OMP reviewers as implementers, or compromise reviewer independence or permissions.
 
 ## 5. Reassessment and Review
 
@@ -57,4 +57,4 @@ Reassess on material changes. Upgrade directly as needed; complete newly require
 
 When fixes fail to converge, reassess root cause, necessity, scope and strategy before continuing. Obtain user decisions on material scope changes or unresolved requirements. A genuinely new, explicitly approved scope may have new gates; preserve prior records and budgets.
 
-W levels select stages; L tiers select reviewers independently. Follow `review-routing` for all required reviews, including applicable subagent reviews, budgets, escalation, PASS, BLOCKED and record retention. For required independent review gates, review-routing takes precedence over native Superpowers self-review fallbacks, no-re-review instructions and parked-blocker exits; a single independent whole-branch review may satisfy both Superpowers Final Review and Pre-PR Review when scope, reviewed revision, coverage and verification match. Do not add reviews solely because of W level or reset existing budgets. Do not add hooks, ledgers or state machines.
+W levels select stages; L tiers select reviewers independently. Follow `review-routing` for all required reviews, including applicable subagent reviews, budgets, escalation, PASS, BLOCKED and record retention. For required independent review gates, review-routing takes precedence over native Superpowers self-review fallbacks, no-re-review instructions and parked-blocker exits; a single independent whole-branch review may satisfy both Superpowers Final Review and Pre-PR Review when scope, reviewed revision, coverage, independence and verification match. Reuse equivalent verification evidence for the same revision and scope; rerun affected checks after material changes. Do not add reviews solely because of W level or reset existing budgets. Do not add hooks, ledgers or state machines.
