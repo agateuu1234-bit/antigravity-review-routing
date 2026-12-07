@@ -9,11 +9,11 @@ Apply within the existing workflow and project requirements. Scale effort to ris
 
 ## Design and implementation
 
-- **KISS / YAGNI:** choose the simplest design meeting current requirements; prefer existing mechanisms, standard libraries and mature dependencies. Justify new abstractions, states, retries, recovery and concurrency by credible risks and requirements.
+- **KISS / YAGNI:** choose the simplest design meeting current requirements; prefer existing mechanisms, then standard library/platform features, installed dependencies and minimal new code; avoid new dependencies for trivial code. Justify new abstractions, states, retries, recovery and concurrency by credible risks and requirements.
 - **DRY:** give each business rule one authoritative implementation; tolerate incidental similarity rather than premature abstraction.
 - **SOLID / separation of concerns:** prefer single responsibility, cohesive modules, narrow interfaces, substitutable contracts and stable dependency direction; extend where useful, avoid speculative interfaces, cycles and leaky boundaries. Prefer composition when simpler.
 - Use clear names, explicit contracts and invariants, shallow control flow and idiomatic code. Validate at boundaries; fail clearly, preserve necessary recovery, resource safety and data integrity.
-- Refactor affected code when repeated patches, growing branches or mixed responsibilities make maintenance harder. Preserve behavior and tests; remove obsolete code made redundant by the change. Prefer eliminating states or layers to merely relocating complexity.
+- Refactor affected code when repeated patches, growing branches or mixed responsibilities make maintenance harder. Trace relevant callers, tests, fixtures, configs and exports before changing shared behavior. Preserve behavior, tests, validation and error handling; split by responsibility, not metrics; remove obsolete code made redundant by the change. Prefer eliminating states or layers to merely relocating complexity.
 - Test observable behavior, credible failure modes and changed invariants. Avoid redundant cases and brittle implementation-coupled tests; retain necessary coverage and security/reliability guarantees.
 
 ## Verification and review

@@ -24,7 +24,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 - Define measurable acceptance criteria before implementation.
 - For multi-step tasks, outline a brief plan with a verification check per step.
 - Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
-- Iterate until verified, subject to `review-routing` limits. Report blockers and unverified results honestly.
+- Iterate until verified, subject to `review-routing` limits. Report blockers, unverified results, omitted checks and material residual risks honestly.
 
 ## 5. Resource & Context Discipline (Antigravity)
 
