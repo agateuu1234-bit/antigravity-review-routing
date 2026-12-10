@@ -54,7 +54,7 @@ ln -sfn "$REPO_DIR/agents/ro-reviewer.md" "$HOME/.gemini/config/agents/ro-review
 ln -sfn "$REPO_DIR/GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
 ```
 
-Before activation, establish or reconcile the owner-approved inventory at `~/.gemini/config/RESOURCE_INVENTORY.md` (or a symlink to an existing controlled local-only inventory). Preserve existing data, keep the inventory outside Git checkouts and cloud sync with owner-only access (e.g. mode 0600), and never commit the populated inventory, private project state or credentials. Update the inventory when subscriptions or entitlements change; an eligible tier change within the approved Antigravity pool does not require a governance release. The inventory does not override the approved reviewer billing policy or authorize new accounts.
+Before activation, establish or reconcile the owner-approved inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (or another controlled local-only path, e.g. directory mode 0700 and file mode 0600). Preserve existing data, keep the inventory outside Git checkouts and cloud sync with owner-only access (e.g. mode 0600), and never commit the populated inventory, private project state or credentials. Update the inventory when subscriptions or entitlements change; an eligible tier change within the approved Antigravity pool does not require a governance release. The inventory does not override the approved reviewer billing policy or authorize new accounts.
 
 ## Maintenance Workflow
 

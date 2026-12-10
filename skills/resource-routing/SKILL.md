@@ -5,7 +5,7 @@ description: Discover and select existing resources before resource-dependent pl
 
 # Resource Routing V1.0.0
 
-Before resource-dependent planning, model/interface/compute/storage selection, deployment, new dependencies or infrastructure, purchases or budget requests, the coordinator MUST read the private authoritative inventory at `~/.gemini/config/RESOURCE_INVENTORY.md` (or its controlled local target) and relevant usage constraints. Reuse current verified facts within a session; recheck affected facts when conditions change. If missing, establish or reconcile the inventory from confirmed evidence; do not guess availability. Routine use of already selected resources needs no repeated discovery. Independent reviewer selection remains governed by `review-routing`; reviewers MUST NOT inherit private inventory access.
+Before resource-dependent planning, model/interface/compute/storage selection, deployment, new dependencies or infrastructure, purchases or budget requests, the coordinator MUST read the private authoritative inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (or its controlled local target) and relevant usage constraints. Reuse current verified facts within a session; recheck affected facts when conditions change. If missing, establish or reconcile the inventory from confirmed evidence; do not guess availability. Routine use of already selected resources needs no repeated discovery. Independent reviewer selection remains governed by `review-routing`; reviewers MUST NOT inherit private inventory access.
 
 ## Inventory
 
