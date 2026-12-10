@@ -1,6 +1,6 @@
 # Coordinator manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; Astra Max is a proposed setting.
-version: '1.8.1'
+version: '1.8.2'
 main_agent: Antigravity
 review_engine:
   # Default invocation/executable; a reviewer invocation override selects its own argv and preflight.
@@ -34,7 +34,7 @@ quota_pools:
   antigravity_ultra:
     authorized: true
     provider: antigravity
-    billing: Existing user-confirmed Ultra 5X consumer account with Claude entitlement only; confirm active account and disabled paid overages/credits before use and after auth/billing changes. No API or cloud billing; quota readout is not required.
+    billing: User-authorized Antigravity consumer subscription account only, regardless of tier; confirm active authorized account, entitlement to the configured Claude model and disabled paid overages/credits before use and after account, plan or billing changes. Skip if entitlement or authorized billing cannot be confirmed. No API or cloud billing; quota readout is not required.
 
 # Regular candidates are availability fallbacks, one per quota pool per tier.
 # Prefer Codex over Kimi to reserve Kimi quota for daily work.

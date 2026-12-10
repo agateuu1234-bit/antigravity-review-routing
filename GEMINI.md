@@ -1,6 +1,6 @@
 # GEMINI.md
 
-Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements.
+Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
 
 ## 1. Think Before Coding
 
@@ -29,7 +29,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 ## 5. Resource & Context Discipline (Antigravity)
 
 - Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
-- Default practices, not hard limits: locate code in large files with search and read targeted ranges when full context is unnecessary; keep routine command and test output concise; at natural task boundaries, resume from Spec, Plan, progress ledger and Git history without adding user steps. Never drop required tests, reviews or quality standards.
+- Default practices, not hard limits: locate code in large files with search and read targeted ranges when full context is unnecessary; keep routine command and test output concise. Never drop required tests, reviews or quality standards.
 
 ## Autonomy & Human Intervention
 
@@ -40,9 +40,13 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ## Workflow & Project Governance
 
+**Agent Context Is Disposable. Project State Is Durable.**
+
 ### 1. Development Workflow
 
 Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
+
+For substantial project work, MUST follow `workflow-routing` for durable requirements, authorized work packages, state updates, handoff and recovery after session changes or context compaction. Before resource-dependent planning, selection, acquisition or adding dependencies/infrastructure, MUST consult `resource-routing` regardless of workflow level. Simple tasks retain existing lightweight stages and required gates.
 
 ### 2. Independent Review
 
@@ -50,5 +54,5 @@ Use `review-routing` for all required independent reviews, including subagent re
 
 ### 3. GitHub-First Project Management
 
-- Keep project code and documentation under Git version control hosted on GitHub; use branches, commits, issues, PRs, and releases/tags as appropriate.
+- Keep project code and documentation under Git version control hosted on GitHub; use branches, commits, issues, PRs, and releases/tags as appropriate. MUST keep secrets and private resource/state records out of public repositories; use controlled local storage where needed.
 - Develop on dedicated branches or worktrees, never commit directly to `main`, and deliver changes through PRs.
