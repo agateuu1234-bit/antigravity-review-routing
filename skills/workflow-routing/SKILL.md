@@ -3,7 +3,7 @@ name: workflow-routing
 description: Select development stages and review gates; manage durable project state, work packages and session recovery for substantial project work.
 ---
 
-# Workflow Routing V1.1.0
+# Workflow Routing V1.1.1
 
 ## 1. Scope
 
@@ -36,6 +36,8 @@ MUST = required; OPTIONAL = coordinator decides. If brainstorming is selected, f
 - Pre-PR Review of the full branch diff before opening/submitting any PR. If no PR is being opened, this gate remains pending, not waived.
 
 Re-review materially revised artifacts. Brief acceptance checklists, investigation notes and informal W1 outlines are not formal specs/plans; never relabel substantive artifacts to evade review. Preserve other required reviews, user decisions, approvals, acceptance criteria and CI. Never claim unperformed verification. When no formal spec is required or produced, writing-plans may cite confirmed user requirements or an accessible requirements record as its source of truth, including for its Spec reference and Global Constraints; do not create a formal spec solely to satisfy the native plan template, and preserve applicable human approvals.
+
+**Progressive elaboration.** Specs MUST define requirements, acceptance criteria, constraints, material design decisions, contracts, invariants, risks and feasibility at the minimum sufficient depth. Leave routine implementation decisions to planning and code. Plans MUST define executable tasks, dependencies, necessary interfaces, requirement coverage and verification; leave routine code bodies to implementers. Include code, exact signatures, test assertions or algorithm details only to the extent needed for current-stage contracts, feasibility, unambiguous tasks or material risk control. Implementation supplies actual code and test evidence; Pre-PR assesses the delivered diff. These boundaries override conflicting native `brainstorming`, `writing-plans` and execution defaults, not required design decisions, approvals, TDD, verification or review gates.
 
 ## 4. Preferred Engineering Practices (SHOULD, all levels)
 
