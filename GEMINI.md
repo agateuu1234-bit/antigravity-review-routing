@@ -42,11 +42,14 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 **Agent Context Is Disposable. Project State Is Durable.**
 
-### 1. Development Workflow
+### 1. Dynamic Governance Routing & Development Workflow
 
-Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
+For substantive tasks, domain/risk/scope shifts, or task recovery across sessions/compaction (skip only casual Q&A, tiny self-contained micro-tasks, or unchanged continuation steps), first read `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md` and resolve governance via `/Users/maziming/.local/bin/agc --library /Users/maziming/.local/share/agc/library --source-root gov=/Users/maziming/Coding/Prj_Review/skills --source-root superpowers=/Users/maziming/.gemini/config/plugins/superpowers/skills --source-root agents_skills=/Users/maziming/.agents/skills`. Read every returned canonical `path` before execution. AGC `RESOLVED`/`LOADED` outputs are advisory resolution and integrity checks only (`is_authorization_or_pass: false`), never user authorization, OS enforcement, or Review `PASS`.
 
-For substantial project work, MUST follow `workflow-routing` for durable requirements, authorized work packages, state updates, handoff and recovery after session changes or context compaction. Before resource-dependent planning, selection, acquisition or adding dependencies/infrastructure, MUST consult `resource-routing` regardless of workflow level. Simple tasks retain existing lightweight stages and required gates.
+- **Development & Mixed Work:** Follow `workflow-routing` (which governs stage selection and overrides conflicting native workflow defaults), `Superpowers`, `engineering-quality`, and `review-routing` in the **same session** without duplicate routing, duplicate planning, or duplicate review.
+- **Non-Development Work:** Follow the AGC-resolved domain workflow or `default-workflow` without forcing full `W1/W2/W3` software development stages, while keeping truthfulness, permissions, and applicable independent review intact.
+- **Unconditional Resource & Durable State Requirements:** Before resource-dependent planning, selection, acquisition, or adding dependencies/infrastructure, MUST consult `resource-routing` regardless of `work_class` or workflow level. For all substantial project work (development or non-development), MUST maintain durable requirements, authorized work packages, Project State, handoff, and session/compaction recovery (`.agc/tasks/<task_id>.json` stores advisory resolution pointers alongside authoritative project state). Simple tasks retain lightweight stages and required gates.
+- **Failure & Fallback Boundaries:** If AGC CLI/environment is unavailable (e.g., missing binary or sandbox restriction), legally fall back to native `workflow-routing`/`Superpowers`/`engineering-quality`/`review-routing` ONLY when native governance satisfies all mandatory constraints for the task. **Never** fall back to bypass an explicit AGC `BLOCKED` (exit `1`), `DRIFTED` (exit `3`), or missing/corrupt required governance asset—stop affected work and report `BLOCKED` or re-resolve cleanly before proceeding.
 
 ### 2. Independent Review
 
