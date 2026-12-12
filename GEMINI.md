@@ -44,7 +44,7 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ### 1. Dynamic Governance & Development Workflow
 
-**AGC routing:** For substantive tasks, material domain/risk/scope/role changes, or recovery, MUST read and follow `agc-integration`. Recovery after session changes, context compaction, context loss or uncertain continuity takes precedence over routine continuation. AGC is advisory, never authorization, OS enforcement or Review `PASS`. If AGC is unavailable, fall back only when all mandatory governance remains satisfied; never bypass `BLOCKED`, `DRIFTED` or missing/corrupt required governance assets—stop affected work or re-resolve cleanly.
+**AGC routing:** For substantive tasks, material domain/risk/scope/role changes, or recovery, MUST read and follow `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md`. Recovery after session changes, context compaction, context loss or uncertain continuity takes precedence over routine continuation. AGC is advisory, never authorization, OS enforcement or Review `PASS`. If AGC is unavailable, fall back only when all mandatory governance remains satisfied; never bypass `BLOCKED`, `DRIFTED` or missing/corrupt required governance assets—stop affected work or re-resolve cleanly.
 
 **Development & Mixed Work:** Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 
