@@ -12,7 +12,7 @@ Personal multi-agent governance rules (`COMMON_RULES.md` + thin per-harness over
 │   ├── codex.md                           # Codex sandbox, 32 KiB limit, P1 OMP approval & unsupported markers
 │   └── omp.md                             # OMP Primary/Mode A/Mode B/C vs. suppressed read-only Reviewer
 ├── scripts/
-│   └── assemble_entries.py                # Stdlib --write / --check deterministic entry assembler
+│   └── assemble_entries.py                # Stdlib --write / --check / --check-deployed deterministic assembler
 ├── GEMINI.md                              # Generated entry for Antigravity (<= 24 KiB, symlinked globally)
 ├── AGENTS.codex.md                        # Generated entry source for Codex global ~/.codex/AGENTS.md
 ├── AGENTS.omp.md                          # Generated entry source for OMP global ~/.omp/agent/AGENTS.md
@@ -48,11 +48,13 @@ Personal multi-agent governance rules (`COMMON_RULES.md` + thin per-harness over
 ## Prerequisites & Verification
 
 - **Antigravity** (`agy`), **Codex** (`codex`), and **Oh My Pi** (`omp`) CLIs installed and authenticated per existing subscription pools.
-- Before modifying `COMMON_RULES.md` / `overlays/*.md`, re-generate and verify entries:
+- Before modifying `COMMON_RULES.md` / `overlays/*.md`, re-generate and verify entries, then sync deployed Codex/OMP files and verify with `--check-deployed` (note `--write` does NOT auto-update `~/.codex/AGENTS.md` or `~/.omp/agent/AGENTS.md`, and Codex does not need an extra `agc adapter deploy` managed block when `AGENTS.codex.md` already embeds AGC instructions):
   ```bash
   python3 scripts/assemble_entries.py --write
   python3 scripts/assemble_entries.py --check
   python3 -m unittest discover -s tests -v
+  # After merge at a safe boundary, explicitly copy Codex/OMP entries and verify hashes:
+  python3 scripts/assemble_entries.py --check-deployed
   ```
 
 ## Local Installation (Symlink & Global Entry Sync)

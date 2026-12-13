@@ -2,6 +2,21 @@
 
 Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
 
+## Mandatory AGC Dynamic Governance Startup Sequence
+
+**Agent Context Is Disposable. Project State Is Durable.**
+
+- **Skip Gate:** Skip AGC only for casual Q&A, tiny self-contained micro-tasks, or genuinely continuous, unchanged steps inside an already-resolved task.
+- **Role Boundaries:**
+  - **Resolved Executor:** When parent delegation already provides complete resolved governance (workflow, stage, canonical paths, scope constraints), verify and execute that parent-authorized stage directly without re-running the entire workflow (re-resolve only on material scope/risk shift or detected drift; never expand parent authorization).
+  - **Read-Only Independent Reviewer:** MUST NOT invoke AGC, MUST NOT enter development workflows, and NEVER gains shell, edit, write, or delegation tools.
+- **4-Step Mandatory Startup Sequence (execute in exact order before formal planning, coding, or review):**
+  1. **Classify Domain & Read Canonical Integration Skill First:** Identify the task type/work class and domain(s) needed for resolution, then read the active harness's canonical `agc-integration/SKILL.md` **first** (never attempt blocked harness skill symlinks before AGC resolution).
+  2. **Resolve/Load & Authorized Snapshot Persistence:** Run `agc resolve` or `agc load` with `--harness <token>` (handling `PERMISSION_DENIED` per `agc-integration/SKILL.md` Section 4 without treating AGC as absent). For substantial tasks, persist `.agc/tasks/<task_id>.json` (`--save`) and keep authoritative task records current before coding; **never** expand native read-only permissions on your own to save a snapshot—if authorized snapshot persistence cannot complete safely, report `BLOCKED` and stop affected execution.
+  3. **Read All Applicable Resolved Governance Resources:** Actually read **every** applicable canonical `path` returned in `workflows`, `required_skills`, `selected_skills`, and `policy_docs` (following `agc-integration/SKILL.md` Sections 4–5 for optional resources: read all `required: true` + existing applicable optional `policy_docs`, and load `optional_skills` on demand per resolved workflow/task without skipping `workflow-routing`-required stages/skills) **before** classification, planning, coding, or review.
+  4. **Enforce Work-Class Stages & Manifest-Backed Review:** For **development and applicable mixed work**, explicitly state `W1/W2/W3` classification and required gates from `workflow-routing` before coding (do **not** impose `W1/W2/W3` or software engineering stages on non-development tasks—follow the resolved domain workflow or `default-workflow`). Never invoke any independent reviewer before reading canonical `review-routing/SKILL.md` and `review-models.yaml` (never improvise unmanifested reviewer commands).
+- AGC is advisory only (never authorization, OS enforcement, or Review `PASS`). Never bypass `BLOCKED`, `DRIFTED`, or missing/corrupt required governance assets—stop affected work or re-resolve cleanly. Fall back to shared governance only when AGC CLI is genuinely unavailable and all mandatory governance constraints remain satisfied.
+
 ## 1. Think Before Coding
 
 - State material assumptions and tradeoffs. Ask when requirements are unclear; do not silently choose between materially different interpretations.
@@ -39,17 +54,9 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ## Workflow & Project Governance
 
-**Agent Context Is Disposable. Project State Is Durable.**
-
 ### 1. Dynamic Governance & Development Workflow
 
-**AGC routing:** Skip AGC only for casual Q&A, tiny self-contained micro-tasks, or genuinely continuous, unchanged steps inside an already-resolved task. For any other substantive task, material domain/risk/scope/role shift, or session/compaction recovery (recovery takes precedence over routine continuation), execute this mandatory 4-step startup sequence in order:
-1. Read the active harness's canonical `agc-integration/SKILL.md` **first** (never attempt blocked harness skill symlinks before AGC resolution).
-2. Run the configured AGC CLI (`resolve` or `load`) with the active `--harness <token>` (handling `PERMISSION_DENIED` per `agc-integration/SKILL.md` Section 4 without treating AGC as absent). For substantive, multi-step, code, review, or handoff tasks, read-only `resolve` alone is **not** complete: also persist `.agc/tasks/<task_id>.json` (`--save`) before implementation (or stop `BLOCKED`).
-3. Actually read **every** canonical `path` returned in `workflows`, `required_skills`, and required `policy_docs` **before** classification, planning, coding, or review (never proceed on partial reads or fall back to Superpowers-only reads while required governance files remain unread).
-4. Explicitly state `W1/W2/W3` classification and required gates from `workflow-routing` before coding; never invoke any independent reviewer before reading canonical `review-routing/SKILL.md` and `review-models.yaml` (never improvise unmanifested reviewer commands).
-
-AGC is advisory, never authorization, OS enforcement or Review `PASS`. Never bypass `BLOCKED`, `DRIFTED`, or missing/corrupt required governance assets—stop affected work or re-resolve cleanly. Fall back to shared governance only when AGC CLI is genuinely unavailable and all mandatory governance constraints remain satisfied.
+Follow the **Mandatory AGC Dynamic Governance Startup Sequence** above (recovery after session changes, context compaction, context loss, or uncertain continuity takes precedence over routine continuation).
 
 **Development & Mixed Work:** Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 

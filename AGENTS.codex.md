@@ -1,8 +1,23 @@
-<!-- DO NOT EDIT: deterministically assembled from COMMON_RULES.md@09c2d2bb9ed5 + overlays/codex.md@6a006c0c2716 -->
+<!-- DO NOT EDIT: deterministically assembled from COMMON_RULES.md@898ba0c2c813 + overlays/codex.md@58470aab972c -->
 
 # Common Governance Rules (SSOT)
 
 Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
+
+## Mandatory AGC Dynamic Governance Startup Sequence
+
+**Agent Context Is Disposable. Project State Is Durable.**
+
+- **Skip Gate:** Skip AGC only for casual Q&A, tiny self-contained micro-tasks, or genuinely continuous, unchanged steps inside an already-resolved task.
+- **Role Boundaries:**
+  - **Resolved Executor:** When parent delegation already provides complete resolved governance (workflow, stage, canonical paths, scope constraints), verify and execute that parent-authorized stage directly without re-running the entire workflow (re-resolve only on material scope/risk shift or detected drift; never expand parent authorization).
+  - **Read-Only Independent Reviewer:** MUST NOT invoke AGC, MUST NOT enter development workflows, and NEVER gains shell, edit, write, or delegation tools.
+- **4-Step Mandatory Startup Sequence (execute in exact order before formal planning, coding, or review):**
+  1. **Classify Domain & Read Canonical Integration Skill First:** Identify the task type/work class and domain(s) needed for resolution, then read the active harness's canonical `agc-integration/SKILL.md` **first** (never attempt blocked harness skill symlinks before AGC resolution).
+  2. **Resolve/Load & Authorized Snapshot Persistence:** Run `agc resolve` or `agc load` with `--harness <token>` (handling `PERMISSION_DENIED` per `agc-integration/SKILL.md` Section 4 without treating AGC as absent). For substantial tasks, persist `.agc/tasks/<task_id>.json` (`--save`) and keep authoritative task records current before coding; **never** expand native read-only permissions on your own to save a snapshot—if authorized snapshot persistence cannot complete safely, report `BLOCKED` and stop affected execution.
+  3. **Read All Applicable Resolved Governance Resources:** Actually read **every** applicable canonical `path` returned in `workflows`, `required_skills`, `selected_skills`, and `policy_docs` (following `agc-integration/SKILL.md` Sections 4–5 for optional resources: read all `required: true` + existing applicable optional `policy_docs`, and load `optional_skills` on demand per resolved workflow/task without skipping `workflow-routing`-required stages/skills) **before** classification, planning, coding, or review.
+  4. **Enforce Work-Class Stages & Manifest-Backed Review:** For **development and applicable mixed work**, explicitly state `W1/W2/W3` classification and required gates from `workflow-routing` before coding (do **not** impose `W1/W2/W3` or software engineering stages on non-development tasks—follow the resolved domain workflow or `default-workflow`). Never invoke any independent reviewer before reading canonical `review-routing/SKILL.md` and `review-models.yaml` (never improvise unmanifested reviewer commands).
+- AGC is advisory only (never authorization, OS enforcement, or Review `PASS`). Never bypass `BLOCKED`, `DRIFTED`, or missing/corrupt required governance assets—stop affected work or re-resolve cleanly. Fall back to shared governance only when AGC CLI is genuinely unavailable and all mandatory governance constraints remain satisfied.
 
 ## 1. Think Before Coding
 
@@ -41,17 +56,9 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ## Workflow & Project Governance
 
-**Agent Context Is Disposable. Project State Is Durable.**
-
 ### 1. Dynamic Governance & Development Workflow
 
-**AGC routing:** Skip AGC only for casual Q&A, tiny self-contained micro-tasks, or genuinely continuous, unchanged steps inside an already-resolved task. For any other substantive task, material domain/risk/scope/role shift, or session/compaction recovery (recovery takes precedence over routine continuation), execute this mandatory 4-step startup sequence in order:
-1. Read the active harness's canonical `agc-integration/SKILL.md` **first** (never attempt blocked harness skill symlinks before AGC resolution).
-2. Run the configured AGC CLI (`resolve` or `load`) with the active `--harness <token>` (handling `PERMISSION_DENIED` per `agc-integration/SKILL.md` Section 4 without treating AGC as absent). For substantive, multi-step, code, review, or handoff tasks, read-only `resolve` alone is **not** complete: also persist `.agc/tasks/<task_id>.json` (`--save`) before implementation (or stop `BLOCKED`).
-3. Actually read **every** canonical `path` returned in `workflows`, `required_skills`, and required `policy_docs` **before** classification, planning, coding, or review (never proceed on partial reads or fall back to Superpowers-only reads while required governance files remain unread).
-4. Explicitly state `W1/W2/W3` classification and required gates from `workflow-routing` before coding; never invoke any independent reviewer before reading canonical `review-routing/SKILL.md` and `review-models.yaml` (never improvise unmanifested reviewer commands).
-
-AGC is advisory, never authorization, OS enforcement or Review `PASS`. Never bypass `BLOCKED`, `DRIFTED`, or missing/corrupt required governance assets—stop affected work or re-resolve cleanly. Fall back to shared governance only when AGC CLI is genuinely unavailable and all mandatory governance constraints remain satisfied.
+Follow the **Mandatory AGC Dynamic Governance Startup Sequence** above (recovery after session changes, context compaction, context loss, or uncertain continuity takes precedence over routine continuation).
 
 **Development & Mixed Work:** Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 
@@ -71,7 +78,7 @@ Use `review-routing` for all required independent reviews, including subagent re
 ## Harness Overlay — Codex CLI (`codex`)
 
 - **Native Execution & Sandbox:** Use Codex CLI native execution and sandbox containment (`-s read-only` for inspection/Q&A, `-s workspace-write` for authorized edits; never weaken `$CODEX_HOME/config.toml` or bypass sandbox/approvals).
-- **Precedence, Global-First Entry & Size Cap:** Codex loads `$CODEX_HOME/AGENTS.override.md` > `$CODEX_HOME/AGENTS.md` and ancestor-to-workspace `AGENTS.override.md` > `AGENTS.md` > `project_doc_fallback_filenames`, subject to `project_doc_max_bytes` (default `32 KiB`). Deploying generated `AGENTS.codex.md` at `$CODEX_HOME/AGENTS.md` provides shared global governance across projects without per-project `AGENTS.md`.
+- **Precedence, Global-First Entry & Size Cap:** Codex loads `$CODEX_HOME/AGENTS.override.md` > `$CODEX_HOME/AGENTS.md` and ancestor-to-workspace `AGENTS.override.md` > `AGENTS.md` > `project_doc_fallback_filenames`, subject to `project_doc_max_bytes` (default `32 KiB`). Deploying generated `AGENTS.codex.md` at `$CODEX_HOME/AGENTS.md` provides shared global governance across projects without per-project `AGENTS.md`. Because `AGENTS.codex.md` already embeds complete canonical AGC Integration instructions, do not append a semantically duplicate `agc adapter deploy` managed block unless empirically needed.
 - **Active AGC Entry (`--harness codex`):** Read `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md` and invoke `/Users/maziming/.local/bin/agc ... --harness codex` (applying `v0.5.1` read-only vs. `--save`/mutating permission handling in Section 4).
 - **Independent Review (`P1` One-Time Approval):** Invoke `omp_review` (per `review-routing` + `review-models.yaml`) via interactive Codex `on-request` single-command human approval (`0` permanent `.rules`, `0` credential copy, `0` auth broker). OMP `--tools read,grep,glob` is tool-level read-only filtering, not OS filesystem isolation.
 - **Explicitly Unsupported Antigravity Directives (Do Not Emulate):**
