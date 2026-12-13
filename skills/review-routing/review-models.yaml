@@ -1,7 +1,14 @@
 # Coordinator manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; Astra Max is a proposed setting.
 version: '1.8.2'
+# Static default orchestrator hint only; independence MUST filter by cumulative
+# substantial `author_families` recorded on the artifact/state.
 main_agent: Antigravity
+author_independence:
+  mode: cumulative_author_families
+  exclude_substantial_authors: true
+  preserve_budget_on_handoff: true
+  unknown_author_policy: block_independence_claim
 review_engine:
   # Default invocation/executable; a reviewer invocation override selects its own argv and preflight.
   executable: omp

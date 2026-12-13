@@ -1,0 +1,8 @@
+## Harness Overlay — Antigravity (`agy`)
+
+- **Subagent Tier Selection:** Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
+- **Native Entry, Symlink Override & Active CLI:**
+  - Global `$HOME/.gemini/config/GEMINI.md` symlinks to this repository's `GEMINI.md` (`<= 24 KiB` rule limit) and requires no per-project `AGENTS.md`/`GEMINI.md`.
+  - Always read the canonical integration skill path first: `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md` and run `agc ... --harness agy` (`v0.5.1` read-only vs. `--save`/mutating recovery in Section 4).
+  - **`<skills>` Symlink Override (`agy 1.5.29+`):** Antigravity's native `<skills>` list advertises symlink paths under `$HOME/.gemini/config/skills/` (`workflow-routing`, `review-routing`, `engineering-quality`, `resource-routing`) that are rejected by native path-protection boundaries. **Do NOT call `read_file` on `$HOME/.gemini/config/skills/*` symlinks**; always read the canonical `path` values returned by `agc resolve` / `agc load` (falling back to `/Users/maziming/Coding/Prj_Review/skills/<name>/SKILL.md` only if AGC CLI is genuinely unavailable).
+- **Auto Compact Safety Net:** `280K Auto Compact` depends on native/launcher environment configuration (e.g., Orca env inheritance) and is never assumed deterministic; treat it strictly as a safety net and follow `workflow-routing` Section 6 handoff and recovery rules.

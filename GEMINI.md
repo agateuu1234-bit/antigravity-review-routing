@@ -1,4 +1,6 @@
-# GEMINI.md
+<!-- DO NOT EDIT: deterministically assembled from COMMON_RULES.md@09c2d2bb9ed5 + overlays/antigravity.md@289e47e8f8c4 -->
+
+# Common Governance Rules (SSOT)
 
 Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
 
@@ -26,9 +28,8 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 - Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
 - Iterate until verified, subject to `review-routing` limits. Report blockers, unverified results, omitted checks and material residual risks honestly.
 
-## 5. Resource & Context Discipline (Antigravity)
+## 5. Context & Search Discipline
 
-- Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
 - Default practices, not hard limits: locate code in large files with search and read targeted ranges when full context is unnecessary; keep routine command and test output concise. Never drop required tests, reviews or quality standards.
 
 ## Autonomy & Human Intervention
@@ -44,7 +45,13 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ### 1. Dynamic Governance & Development Workflow
 
-**AGC routing:** For substantive tasks, material domain/risk/scope/role changes, or recovery, MUST read and follow `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md`. Recovery after session changes, context compaction, context loss or uncertain continuity takes precedence over routine continuation. AGC is advisory, never authorization, OS enforcement or Review `PASS`. If AGC is unavailable, fall back only when all mandatory governance remains satisfied; never bypass `BLOCKED`, `DRIFTED` or missing/corrupt required governance assets—stop affected work or re-resolve cleanly.
+**AGC routing:** Skip AGC only for casual Q&A, tiny self-contained micro-tasks, or genuinely continuous, unchanged steps inside an already-resolved task. For any other substantive task, material domain/risk/scope/role shift, or session/compaction recovery (recovery takes precedence over routine continuation), execute this mandatory 4-step startup sequence in order:
+1. Read the active harness's canonical `agc-integration/SKILL.md` **first** (never attempt blocked harness skill symlinks before AGC resolution).
+2. Run the configured AGC CLI (`resolve` or `load`) with the active `--harness <token>` (handling `PERMISSION_DENIED` per `agc-integration/SKILL.md` Section 4 without treating AGC as absent). For substantive, multi-step, code, review, or handoff tasks, read-only `resolve` alone is **not** complete: also persist `.agc/tasks/<task_id>.json` (`--save`) before implementation (or stop `BLOCKED`).
+3. Actually read **every** canonical `path` returned in `workflows`, `required_skills`, and required `policy_docs` **before** classification, planning, coding, or review (never proceed on partial reads or fall back to Superpowers-only reads while required governance files remain unread).
+4. Explicitly state `W1/W2/W3` classification and required gates from `workflow-routing` before coding; never invoke any independent reviewer before reading canonical `review-routing/SKILL.md` and `review-models.yaml` (never improvise unmanifested reviewer commands).
+
+AGC is advisory, never authorization, OS enforcement or Review `PASS`. Never bypass `BLOCKED`, `DRIFTED`, or missing/corrupt required governance assets—stop affected work or re-resolve cleanly. Fall back to shared governance only when AGC CLI is genuinely unavailable and all mandatory governance constraints remain satisfied.
 
 **Development & Mixed Work:** Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 
@@ -60,3 +67,12 @@ Use `review-routing` for all required independent reviews, including subagent re
 
 - Keep project code and documentation under Git version control hosted on GitHub; use branches, commits, issues, PRs, and releases/tags as appropriate. MUST keep secrets and private resource/state records out of public repositories; use controlled local storage where needed.
 - Develop on dedicated branches or worktrees, never commit directly to `main`, and deliver changes through PRs.
+
+## Harness Overlay — Antigravity (`agy`)
+
+- **Subagent Tier Selection:** Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
+- **Native Entry, Symlink Override & Active CLI:**
+  - Global `$HOME/.gemini/config/GEMINI.md` symlinks to this repository's `GEMINI.md` (`<= 24 KiB` rule limit) and requires no per-project `AGENTS.md`/`GEMINI.md`.
+  - Always read the canonical integration skill path first: `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md` and run `agc ... --harness agy` (`v0.5.1` read-only vs. `--save`/mutating recovery in Section 4).
+  - **`<skills>` Symlink Override (`agy 1.5.29+`):** Antigravity's native `<skills>` list advertises symlink paths under `$HOME/.gemini/config/skills/` (`workflow-routing`, `review-routing`, `engineering-quality`, `resource-routing`) that are rejected by native path-protection boundaries. **Do NOT call `read_file` on `$HOME/.gemini/config/skills/*` symlinks**; always read the canonical `path` values returned by `agc resolve` / `agc load` (falling back to `/Users/maziming/Coding/Prj_Review/skills/<name>/SKILL.md` only if AGC CLI is genuinely unavailable).
+- **Auto Compact Safety Net:** `280K Auto Compact` depends on native/launcher environment configuration (e.g., Orca env inheritance) and is never assumed deterministic; treat it strictly as a safety net and follow `workflow-routing` Section 6 handoff and recovery rules.
