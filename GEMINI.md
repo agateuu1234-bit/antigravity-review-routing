@@ -1,6 +1,23 @@
-# GEMINI.md
+<!-- DO NOT EDIT: deterministically assembled from COMMON_RULES.md@898ba0c2c813 + overlays/antigravity.md@5b0941508b1b -->
+
+# Common Governance Rules (SSOT)
 
 Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
+
+## Mandatory AGC Dynamic Governance Startup Sequence
+
+**Agent Context Is Disposable. Project State Is Durable.**
+
+- **Skip Gate:** Skip AGC only for casual Q&A, tiny self-contained micro-tasks, or genuinely continuous, unchanged steps inside an already-resolved task.
+- **Role Boundaries:**
+  - **Resolved Executor:** When parent delegation already provides complete resolved governance (workflow, stage, canonical paths, scope constraints), verify and execute that parent-authorized stage directly without re-running the entire workflow (re-resolve only on material scope/risk shift or detected drift; never expand parent authorization).
+  - **Read-Only Independent Reviewer:** MUST NOT invoke AGC, MUST NOT enter development workflows, and NEVER gains shell, edit, write, or delegation tools.
+- **4-Step Mandatory Startup Sequence (execute in exact order before formal planning, coding, or review):**
+  1. **Classify Domain & Read Canonical Integration Skill First:** Identify the task type/work class and domain(s) needed for resolution, then read the active harness's canonical `agc-integration/SKILL.md` **first** (never attempt blocked harness skill symlinks before AGC resolution).
+  2. **Resolve/Load & Authorized Snapshot Persistence:** Run `agc resolve` or `agc load` with `--harness <token>` (handling `PERMISSION_DENIED` per `agc-integration/SKILL.md` Section 4 without treating AGC as absent). For substantial tasks, persist `.agc/tasks/<task_id>.json` (`--save`) and keep authoritative task records current before coding; **never** expand native read-only permissions on your own to save a snapshot—if authorized snapshot persistence cannot complete safely, report `BLOCKED` and stop affected execution.
+  3. **Read All Applicable Resolved Governance Resources:** Actually read **every** applicable canonical `path` returned in `workflows`, `required_skills`, `selected_skills`, and `policy_docs` (following `agc-integration/SKILL.md` Sections 4–5 for optional resources: read all `required: true` + existing applicable optional `policy_docs`, and load `optional_skills` on demand per resolved workflow/task without skipping `workflow-routing`-required stages/skills) **before** classification, planning, coding, or review.
+  4. **Enforce Work-Class Stages & Manifest-Backed Review:** For **development and applicable mixed work**, explicitly state `W1/W2/W3` classification and required gates from `workflow-routing` before coding (do **not** impose `W1/W2/W3` or software engineering stages on non-development tasks—follow the resolved domain workflow or `default-workflow`). Never invoke any independent reviewer before reading canonical `review-routing/SKILL.md` and `review-models.yaml` (never improvise unmanifested reviewer commands).
+- AGC is advisory only (never authorization, OS enforcement, or Review `PASS`). Never bypass `BLOCKED`, `DRIFTED`, or missing/corrupt required governance assets—stop affected work or re-resolve cleanly. Fall back to shared governance only when AGC CLI is genuinely unavailable and all mandatory governance constraints remain satisfied.
 
 ## 1. Think Before Coding
 
@@ -26,9 +43,8 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 - Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
 - Iterate until verified, subject to `review-routing` limits. Report blockers, unverified results, omitted checks and material residual risks honestly.
 
-## 5. Resource & Context Discipline (Antigravity)
+## 5. Context & Search Discipline
 
-- Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
 - Default practices, not hard limits: locate code in large files with search and read targeted ranges when full context is unnecessary; keep routine command and test output concise. Never drop required tests, reviews or quality standards.
 
 ## Autonomy & Human Intervention
@@ -40,11 +56,9 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 ## Workflow & Project Governance
 
-**Agent Context Is Disposable. Project State Is Durable.**
-
 ### 1. Dynamic Governance & Development Workflow
 
-**AGC routing:** For substantive tasks, material domain/risk/scope/role changes, or recovery, MUST read and follow `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md`. Recovery after session changes, context compaction, context loss or uncertain continuity takes precedence over routine continuation. AGC is advisory, never authorization, OS enforcement or Review `PASS`. If AGC is unavailable, fall back only when all mandatory governance remains satisfied; never bypass `BLOCKED`, `DRIFTED` or missing/corrupt required governance assets—stop affected work or re-resolve cleanly.
+Follow the **Mandatory AGC Dynamic Governance Startup Sequence** above (recovery after session changes, context compaction, context loss, or uncertain continuity takes precedence over routine continuation).
 
 **Development & Mixed Work:** Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 
@@ -60,3 +74,12 @@ Use `review-routing` for all required independent reviews, including subagent re
 
 - Keep project code and documentation under Git version control hosted on GitHub; use branches, commits, issues, PRs, and releases/tags as appropriate. MUST keep secrets and private resource/state records out of public repositories; use controlled local storage where needed.
 - Develop on dedicated branches or worktrees, never commit directly to `main`, and deliver changes through PRs.
+
+## Harness Overlay — Antigravity (`agy`)
+
+- **Subagent Tier Selection:** Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
+- **Native Entry, Symlink Override & Active CLI:**
+  - Global `$HOME/.gemini/config/GEMINI.md` symlinks to this repository's `GEMINI.md` (`<= 24 KiB` rule limit) and requires no per-project `AGENTS.md`/`GEMINI.md`.
+  - Always read the canonical integration skill path first: `/Users/maziming/.local/share/agc/current/skills/agc-integration/SKILL.md` and run `agc ... --harness agy` (`v0.5.1` read-only vs. `--save`/mutating recovery in Section 4).
+  - **`<skills>` Symlink Override (`agy 1.5.29+`):** Antigravity's native `<skills>` list advertises symlink paths under `$HOME/.gemini/config/skills/` (`workflow-routing`, `review-routing`, `engineering-quality`, `resource-routing`) that are rejected by native path-protection boundaries. **Do NOT call `read_file` on `$HOME/.gemini/config/skills/*` symlinks**; always read the canonical `path` values returned by `agc resolve` / `agc load` (falling back to `/Users/maziming/Coding/Prj_Review/skills/<name>/SKILL.md` only if AGC CLI is genuinely unavailable).
+- **Auto Compact Safety Net:** Retain existing `280K Auto Compact` native/launcher environment configuration; noting that launcher/environment inheritance (e.g., Orca env inheritance) is best-effort and not assumed deterministic **never** relaxes or cancels `workflow-routing` Section 6 handoff or compaction-recovery requirements.
