@@ -44,18 +44,18 @@ quota_pools:
     billing: User-authorized Antigravity consumer subscription account only, regardless of tier; confirm active authorized account, entitlement to the configured Claude model and disabled paid overages/credits before use and after account, plan or billing changes. Skip if entitlement or authorized billing cannot be confirmed. No API or cloud billing; quota readout is not required.
 
 # Regular candidates are availability fallbacks, one per quota pool per tier.
-# Prefer Codex over Kimi to reserve Kimi quota for daily work.
+# Prefer non-Codex regular candidates to reserve ChatGPT quota for other projects.
 # Each selection attempts a quota pool at most once, including across tiers.
 # Re-evaluate availability on each new round; do not persist quota exclusions.
 # Escalation is for newly identified risk, unresolved material disputes, or evidenced repair stagnation.
 # The special L3 profile is for exceptional disputes or persistent stagnation, not regular fallback. Follow SKILL.md for round limits.
 review_tiers:
   L1:
-    candidates: [go_deepseek_v41_flash, codex_luna_low, kimi_k28_low]
+    candidates: [go_deepseek_v41_flash, kimi_k28_low, codex_luna_low]
   L2:
-    candidates: [go_glm53, codex_sol_medium, kimi_k31_pro_high]
+    candidates: [go_glm53, kimi_k31_pro_high, codex_sol_medium]
   L3:
-    candidates: [codex_sol_high, agy_opus_55_high, kimi_k31_pro_max]
+    candidates: [agy_opus_55_high, kimi_k31_pro_max, codex_sol_high]
     escalation_candidates: [codex_astra_max]
 
 # Default OMP tool modes; agy uses ro-reviewer (`read_file`-only) with stream-json auditing.
