@@ -1,70 +1,63 @@
 # antigravity-review-routing
 
-Personal multi-agent governance rules (`COMMON_RULES.md` + thin per-harness overlays generating `GEMINI.md`, `AGENTS.codex.md`, and `AGENTS.omp.md`) and shared routing/quality skills (`skills/workflow-routing/`, `skills/review-routing/`, `skills/engineering-quality/`, `skills/resource-routing/`).
+Global Antigravity governance rules (`GEMINI.md`) and shared routing/quality skills (`skills/workflow-routing/`, `skills/review-routing/`, `skills/engineering-quality/`, `skills/resource-routing/`).
 
 ## Structure
 
 ```text
 .
-├── COMMON_RULES.md                        # Single editable SSOT for shared governance rules
-├── overlays/
-│   ├── antigravity.md                     # Antigravity-only subagent tiers, symlink override & 280K note
-│   ├── codex.md                           # Codex sandbox, 32 KiB limit, P1 OMP approval & unsupported markers
-│   └── omp.md                             # OMP Primary/Mode A/Mode B/C vs. suppressed read-only Reviewer
-├── scripts/
-│   └── assemble_entries.py                # Stdlib --write / --check / --check-deployed deterministic assembler
-├── GEMINI.md                              # Generated entry for Antigravity (<= 24 KiB, symlinked globally)
-├── AGENTS.codex.md                        # Generated entry source for Codex global ~/.codex/AGENTS.md
-├── AGENTS.omp.md                          # Generated entry source for OMP global ~/.omp/agent/AGENTS.md
-├── MIGRATION_AND_ROLLBACK.md              # Migration checklist, active-session/DRIFTED recovery & rollback
+├── GEMINI.md                              # Global engineering principles, governance links & GitHub-first rules
 ├── agents/
 │   └── ro-reviewer.md                     # Read-only custom agy reviewer agent (excludeDefaultComponents, read_file-only)
-├── skills/
-│   ├── engineering-quality/
-│   │   └── SKILL.md                       # Proportionate design, refactoring, test & verification practices
-│   ├── workflow-routing/
-│   │   └── SKILL.md                       # Adaptive workflow, durable state, handoff & parallel isolation
-│   ├── resource-routing/
-│   │   └── SKILL.md                       # Resource discovery, selection & authorization
-│   └── review-routing/
-│       ├── SKILL.md                       # Risk-based routing, cumulative independence, PASS criteria & limits
-│       └── review-models.yaml             # Coordinator manifest (v1.8.2) for OMP and agy reviews
-└── tests/
-    └── test_assemble_entries.py           # Deterministic assembly, cap, semantic & drift unit tests
+└── skills/
+    ├── engineering-quality/
+    │   └── SKILL.md                       # Proportionate design, refactoring, test & verification practices
+    ├── workflow-routing/
+    │   └── SKILL.md                       # Adaptive workflow, durable state & session recovery
+    ├── resource-routing/
+    │   └── SKILL.md                       # Resource discovery, selection & authorization
+    └── review-routing/
+        ├── SKILL.md                       # Risk-based routing, PASS criteria, escalation & round limits
+        └── review-models.yaml             # Coordinator manifest (v1.8.2) for OMP and agy reviews
 ```
-
-*(Note: This repository intentionally does NOT commit a root `AGENTS.md` so running Codex or OMP inside this repo does not load a project-level duplicate alongside `$CODEX_HOME/AGENTS.md` or `$HOME/.omp/agent/AGENTS.md`.)*
 
 ## Overview
 
-- **`COMMON_RULES.md` + `overlays/*.md`**: Eliminates duplicated editable rule files. Enforces concise engineering discipline, mandatory 4-step AGC startup sequence (integration skill -> `--harness` resolve/load + `--save` snapshot -> read all returned canonical governance paths -> W-tier & manifest-backed review), Superpowers precedence under `workflow-routing`, `engineering-quality`, `review-routing`, and GitHub-first rules.
+- **`GEMINI.md`**: Enforces concise engineering discipline, sets Superpowers as methodology with `workflow-routing` governing stage selection and overrides, applies `engineering-quality`, routes all required independent reviews through `review-routing`, and preserves GitHub-first rules.
 - **`skills/engineering-quality/SKILL.md`**: Applies proportionate KISS/YAGNI/DRY/SOLID design, boundary validation, behavior-focused testing, and complexity/maintainability checks within existing stages without adding new gates.
-- **`skills/workflow-routing/SKILL.md`**: Classifies development tasks into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)**; defines MUST/OPTIONAL stage gates, `SHOULD` engineering practices, Superpowers precedence, parallel multi-agent worktree isolation, cross-harness handoff state continuity, and durable Section 6 project state.
+- **`skills/workflow-routing/SKILL.md`**: Classifies development tasks into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)**; defines MUST/OPTIONAL stage gates, `SHOULD` engineering practices, dynamic escalation without budget resets, Superpowers precedence, and durable project state, work packages, handoff and recovery for substantial work.
 - **`skills/resource-routing/SKILL.md`**: Requires resource discovery before relevant planning/acquisition, fit-first reuse and authorization. The real resource inventory is private and local, not a repository file.
-- **`skills/review-routing/SKILL.md`**: Routes reviews by risk, complexity, and verifiability across **L1 (Lightweight)**, **L2 (Deep)**, and **L3 (Flagship)** tiers; enforces cumulative actual `substantial_author_families` independence, manifest-backed read-only invocation (no improvised unmanifested reviewer commands), 3-round soft / 6-round automatic / 8-round maximum per-gate budgets (one user-authorized extension), and evidence-based resolution.
+- **`skills/review-routing/SKILL.md`**: Routes reviews by risk, complexity, and verifiability across **L1 (Lightweight)**, **L2 (Deep)**, and **L3 (Flagship)** tiers; enforces heterogeneous model families, read-only review policy, 3-round soft / 6-round automatic / 8-round maximum per-gate budgets (one user-authorized extension), and evidence-based resolution.
 - **`agents/ro-reviewer.md`**: Defines the declarative `agy` read-only custom reviewer (`excludeDefaultComponents: true`, `inheritMcp: false`, `tools: [read_file]`), structurally excluding `run_command`, writes/edits, delegation, and workflows.
-- **`skills/review-routing/review-models.yaml`**: Configures four subscription pools and fallback order (**L1/L2:** OpenCode Go → Codex → Kimi; **L3:** Codex Sol High → Antigravity Opus 5.5 High → Kimi; exceptional capability escalation: `codex_astra_max`) alongside `author_independence` metadata. OMP retains its strict overlay and `--no-context-files --no-rules --no-skills` reviewer suppression.
+- **`skills/review-routing/review-models.yaml`**: Configures four subscription pools and fallback order (**L1/L2:** OpenCode Go → Codex → Kimi; **L3:** Codex Sol High → Antigravity Opus 5.5 High → Kimi; exceptional capability escalation: `codex_astra_max`). OMP retains its strict overlay; `agy` runs `--agent ro-reviewer` in plan/sandbox mode with coordinator-supplied file paths, `read_file`-only `stream-json` auditing, and explicitly documented CLI limitations.
 
-## Prerequisites & Verification
+## Prerequisites
 
-- **Antigravity** (`agy`), **Codex** (`codex`), and **Oh My Pi** (`omp`) CLIs installed and authenticated per existing subscription pools.
-- Before modifying `COMMON_RULES.md` / `overlays/*.md`, re-generate and verify entries, then sync deployed Codex/OMP files and verify with `--check-deployed` (note `--write` does NOT auto-update `~/.codex/AGENTS.md` or `~/.omp/agent/AGENTS.md`, and Codex does not need an extra `agc adapter deploy` managed block when `AGENTS.codex.md` already embeds AGC instructions):
-  ```bash
-  python3 scripts/assemble_entries.py --write
-  python3 scripts/assemble_entries.py --check
-  python3 -m unittest discover -s tests -v
-  # After merge at a safe boundary, explicitly copy Codex/OMP entries and verify hashes:
-  python3 scripts/assemble_entries.py --check-deployed
-  ```
+- **Antigravity** (CLI / IDE / App)
+- **`omp`** (`oh-my-pi` CLI) installed and authenticated with at least one configured subscription quota pool (`omp usage`, `omp models <provider> --json`)
+- **`agy`** (Antigravity CLI) for Opus fallback; confirm the authorized subscription account, configured Claude model entitlement and subscription-only billing without paid overages, regardless of tier.
 
-## Local Installation (Symlink & Global Entry Sync)
+## Local Installation (Symlink Sync)
 
-See [MIGRATION_AND_ROLLBACK.md](./MIGRATION_AND_ROLLBACK.md) for full Antigravity symlink sync, Codex `~/.codex/AGENTS.md`, OMP `~/.omp/agent/AGENTS.md`, `.agc/tasks/*.json` drift recovery, and complete rollback instructions.
+Keep `~/.gemini/config/skills/engineering-quality`, `~/.gemini/config/skills/workflow-routing`, `~/.gemini/config/skills/review-routing`, `~/.gemini/config/skills/resource-routing`, and `~/.gemini/config/agents` as real directories (so directory-scanning loaders do not skip symlinked directories). Symlink the skills and custom agents before linking `GEMINI.md`:
 
-Before activation, maintain the owner-approved inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (directory mode `0700`, file mode `0600`, outside Git checkouts and cloud sync).
+```bash
+REPO_DIR="$(pwd)"
+
+mkdir -p "$HOME/.gemini/config/skills/engineering-quality" "$HOME/.gemini/config/skills/workflow-routing" "$HOME/.gemini/config/skills/review-routing" "$HOME/.gemini/config/skills/resource-routing" "$HOME/.gemini/config/agents"
+ln -sfn "$REPO_DIR/skills/engineering-quality/SKILL.md" "$HOME/.gemini/config/skills/engineering-quality/SKILL.md"
+ln -sfn "$REPO_DIR/skills/workflow-routing/SKILL.md" "$HOME/.gemini/config/skills/workflow-routing/SKILL.md"
+ln -sfn "$REPO_DIR/skills/resource-routing/SKILL.md" "$HOME/.gemini/config/skills/resource-routing/SKILL.md"
+ln -sfn "$REPO_DIR/skills/review-routing/SKILL.md" "$HOME/.gemini/config/skills/review-routing/SKILL.md"
+ln -sfn "$REPO_DIR/skills/review-routing/review-models.yaml" "$HOME/.gemini/config/skills/review-routing/review-models.yaml"
+ln -sfn "$REPO_DIR/agents/ro-reviewer.md" "$HOME/.gemini/config/agents/ro-reviewer.md"
+ln -sfn "$REPO_DIR/GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
+```
+
+Before activation, establish or reconcile the owner-approved inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (or another controlled local-only path, e.g. directory mode 0700 and file mode 0600). Preserve existing data, keep the inventory outside Git checkouts and cloud sync with owner-only access (e.g. mode 0600), and never commit the populated inventory, private project state or credentials. Update the inventory when subscriptions or entitlements change; an eligible tier change within the approved Antigravity pool does not require a governance release. The inventory does not override the approved reviewer billing policy or authorize new accounts.
 
 ## Maintenance Workflow
 
-- Develop changes on dedicated branches or worktrees (never commit directly to `main`, never switch branches in a live symlinked checkout) and merge via Pull Requests.
-- Run `python3 scripts/assemble_entries.py --check && python3 -m unittest discover -s tests -v` plus applicable runtime preflight (`omp --version`, `agy --version`, `codex --version`).
+- Develop changes on dedicated branches (never commit directly to `main`) and merge via Pull Requests.
+- Run applicable runtime preflight when modifying `review-models.yaml` (`omp --version`, `omp usage`, `omp models <provider> --json`; `agy --version`, `agy models`, `agy agents`).
 - Never commit API keys, OAuth tokens, raw reviewer event captures, or local environment reports.
