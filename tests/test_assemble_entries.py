@@ -149,6 +149,33 @@ class TestAssembleEntries(unittest.TestCase):
             self.assertNotEqual(drift_proc.returncode, 0)
             self.assertIn("OUT_OF_SYNC AGENTS.codex.md", drift_proc.stdout)
 
+    def test_wp_eff_02a_on_demand_loading_and_deduplication_policies(self) -> None:
+        rr = (REPO_ROOT / "skills" / "review-routing" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("immediately before an actual independent review", rr)
+        self.assertIn("not during normal task startup", rr)
+        self.assertIn("already continuously in active context", rr)
+
+        wr = (REPO_ROOT / "skills" / "workflow-routing" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("on demand at the applicable stage", wr)
+        self.assertIn("static cache marker", wr)
+        self.assertIn("compaction, task or scope change, session switch, cross-harness handoff, drift, or uncertain continuity", wr)
+
+        for protected_rel in (
+            "COMMON_RULES.md",
+            "overlays/antigravity.md",
+            "overlays/codex.md",
+            "overlays/omp.md",
+            "GEMINI.md",
+            "AGENTS.codex.md",
+            "AGENTS.omp.md",
+            "skills/review-routing/review-models.yaml",
+        ):
+            base_bytes = subprocess.check_output(
+                ["git", "-C", str(REPO_ROOT), "show", f"main:{protected_rel}"],
+            )
+            cur_bytes = (REPO_ROOT / protected_rel).read_bytes()
+            self.assertEqual(cur_bytes, base_bytes, f"Unexpected edit to {protected_rel}")
+
 
 if __name__ == "__main__":
     unittest.main()
