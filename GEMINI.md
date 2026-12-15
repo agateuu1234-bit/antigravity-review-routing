@@ -42,6 +42,8 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 **Agent Context Is Disposable. Project State Is Durable.**
 
+When using `workflow-routing`, `review-routing`, `engineering-quality`, or `resource-routing`, read the corresponding `SKILL.md` directly under `/Users/maziming/Coding/Prj_Review/skills/` (and read related configuration files from that canonical skill directory) rather than through native skill symlinks blocked by the protection boundary.
+
 ### 1. Development Workflow
 
 Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
