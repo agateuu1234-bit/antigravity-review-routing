@@ -7,7 +7,7 @@ description: Select development stages and review gates; manage durable project 
 
 ## 1. Scope
 
-Sections 1–5 govern development changes, not simple read-only queries. Section 6 also applies to substantial research and other ongoing project work without imposing software-development stages on those tasks. Select the minimum sufficient workflow. Respect user instructions, stricter project requirements, permissions and genuine technical prerequisites. Under GEMINI.md, this skill selects stages and preferred practices; native Superpowers governs their execution except for explicit routing overrides. A skipped optional stage is not reinstated solely by a native hard gate, mandatory default prerequisite or next-skill transition. Reuse established requirements and design decisions; if a genuine prerequisite is missing, resolve it before proceeding. Never fabricate artifacts or approvals or waive material user decisions. Resolve or report remaining conflicts; do not edit native skills.
+Sections 1–5 govern development changes, not simple read-only queries. Section 6 also applies to substantial research and other ongoing project work without imposing software-development stages on those tasks. Select the minimum sufficient workflow. Respect user instructions, stricter project requirements, permissions and genuine technical prerequisites. Under the shared governance entry, this skill selects stages and preferred practices; native Superpowers governs their execution except for explicit routing overrides. A skipped optional stage is not reinstated solely by a native hard gate, mandatory default prerequisite or next-skill transition. Reuse established requirements and design decisions; if a genuine prerequisite is missing, resolve it before proceeding. Never fabricate artifacts or approvals or waive material user decisions. Resolve or report remaining conflicts; do not edit native skills.
 
 ## 2. Classification
 
@@ -45,11 +45,11 @@ Default to the following when applicable; this explicit SHOULD policy overrides 
 
 - `test-driven-development`: behavioral changes and bugs; prefer failing tests first, not artificial tests for cosmetic changes.
 - `using-git-worktrees`: dedicated worktree per independent task; reuse suitable existing isolation and preserve other work.
-- Hybrid 3-path execution routing (`subagent-driven-development` / `executing-plans` / Orca / `run_workflow`): the coordinator autonomously chooses by task shape without forcing management-only coordination or mandatory Orca usage:
-  - *Path A (Default for coupled, localized slices and read/analysis fan-out):* Coordinator direct execution (`executing-plans`), native `invoke_subagent`, or `run_workflow` (note `run_workflow` `share` workspaces are removed on completion, so durable edits require commit push or explicit patch handoff; `branch` persistence/cleanup remains unverified).
+- Hybrid 3-path execution routing (`subagent-driven-development` / `executing-plans` / Orca / `run_workflow`): the assigned CEO / Coordinator sets acceptance criteria, decomposes work, selects resources, models and effort, and chooses by task shape. Use actual Orca Task/Dispatch or native subagent assignments to identify workers. Workers resolve technical details within scope and return concise evidence. Escalate scope, cross-task dependencies and material decisions to the coordinator:
+  - *Path A (Default for coupled, localized slices and read/analysis fan-out):* Native subagents or `run_workflow` for delegated work, direct execution (`executing-plans`) for ordinary sessions and workers within their assignment (note `run_workflow` `share` workspaces are removed on completion, so durable edits require commit push or explicit patch handoff; `branch` persistence/cleanup remains unverified).
   - *Path B (Isolated, cross-agent, cross-model, or recoverable parallel work):* Orca `orchestration` (`worker-start` with `new-child` worktrees, explicit `--agent`/`--model`/`--effort`, `--deps`, `--retry-of`).
   - *Path C (Optional async/event-driven watching):* Orca `Automations` (use only verified reliable capabilities; `watch-pr` requires an explicit bot GitHub connector, and treat `--precheck` as convenience only unless scheduled launch suppression is verified).
-  All paths retain applicable TDD, durable project state, and mandatory independent reviews regardless of author; coordinator deliverable sign-off NEVER replaces independent Review.
+  All paths retain applicable TDD, durable project state and mandatory independent reviews regardless of author.
 - Batched Human Decision Gate: resolve routine technical choices during planning and independent review; consolidate unresolved subjective product, scope, and risk tradeoffs into one owner decision gate rather than piecemeal interruptions.
 - `dispatching-parallel-agents`: parallelize independent tasks safely; avoid overlapping writes and respect dependencies.
 - `systematic-debugging`: reproduce failures and address root causes, not speculative fixes.
@@ -61,6 +61,8 @@ Choose other skills as needed; follow native requirements subject to the explici
 ## 5. Reassessment and Review
 
 Reassess on material changes. Upgrade directly as needed; complete newly required stages and gates before affected implementation, reusing valid work. Reduce provisional levels only before substantive design or implementation, based on evidence; never downgrade or split tasks to evade gates, blockers or budgets.
+
+**Autonomous Recovery:** Own technical blocker resolution within authorized scope. Reassess and adapt the approach when review stagnates. Escalate to the owner only when recovery exceeds granted authority. Never bypass review limits or mandatory gates.
 
 When fixes fail to converge, reassess root cause, necessity, scope and strategy before continuing. Obtain user decisions on material scope changes or unresolved requirements. A genuinely new, explicitly approved scope may have new gates; preserve prior records and budgets.
 
