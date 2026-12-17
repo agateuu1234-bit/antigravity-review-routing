@@ -1,6 +1,9 @@
-# GEMINI.md
+# Engineering Governance
 
 Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
+
+- Role Resolution: Follow the role assigned by the authorized user or actual orchestration dispatch. Execute normally if no specialized role is assigned. Never self-promote or derive additional permissions from a role.
+- Coordinator Boundary: Own direction, decisions, delegation, and deliverable approval. Review Specs and Plans, but delegate detailed design, implementation, debugging, and verification. Coordinator approval never replaces independent Review.
 
 ## 1. Think Before Coding
 
@@ -35,24 +38,24 @@ Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Fo
 
 - Resolve routine technical decisions autonomously within existing permission and governance boundaries.
 - Prefer safe, authorized alternatives to unnecessary approval requests. Never bypass permission controls or required review gates.
-- Separate sandboxed operations from those requiring sandbox bypass; keep `BypassSandbox` commands single and narrowly scoped rather than unnecessary compound chains that break allowlist matching.
+- On Antigravity, separate sandboxed operations from those requiring sandbox bypass; keep `BypassSandbox` commands single and narrowly scoped rather than unnecessary compound chains that break allowlist matching.
 - Resolve routine technical decisions during planning and independent review; batch unresolved subjective product, scope, and risk tradeoffs into a consolidated human decision gate rather than piecemeal interruptions. Escalate material product decisions, significant risks, irreversible changes, production changes, or additional costs. When approval is required, explain briefly in plain Chinese: 操作、原因、风险、建议.
 
 ## Workflow & Project Governance
 
 **Agent Context Is Disposable. Project State Is Durable.**
 
-When using `workflow-routing`, `review-routing`, `engineering-quality`, or `resource-routing`, read the corresponding `SKILL.md` directly under `/Users/maziming/Coding/Prj_Review/skills/` (and read related configuration files from that canonical skill directory) rather than through native skill symlinks blocked by the protection boundary; when using Orca `orchestration`, read it via `orca skills get orchestration`.
+Use Prj_Review’s shared skills and adjacent configuration. On Antigravity, read them directly under `/Users/maziming/Coding/Prj_Review/skills/` to respect native symlink restrictions. Load Orca orchestration via `orca skills get orchestration`.
 
 ### 1. Development Workflow
 
-The primary coordinator acts as CEO / Project Lead within explicit owner authorization: owning end-to-end delivery, task decomposition, resource/model/effort selection, execution routing, integration sign-off, blockers, and continuous cross-work-package progression, and autonomously choosing direct execution versus delegation without forcing management-only coordination or mandatory Orca usage. Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
+Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
 
 For substantial project work, MUST follow `workflow-routing` for durable requirements, authorized work packages, state updates, handoff and recovery after session changes or context compaction. Before resource-dependent planning, selection, acquisition or adding dependencies/infrastructure, MUST consult `resource-routing` regardless of workflow level. Simple tasks retain existing lightweight stages and required gates.
 
 ### 2. Independent Review
 
-Regardless of whether Spec, Plan, or code is authored by the coordinator, a native subagent, or an Orca worker, all mandatory `workflow-routing` stages and independent adversarial `review-routing` gates apply; coordinator deliverable sign-off NEVER replaces independent Review. Use `review-routing` for all required independent reviews, including subagent reviews. Never self-approve or bypass required gates or project attestations.
+Use `review-routing` for every required independent review, regardless of author or execution path. Never self-approve or bypass required gates or project attestations.
 
 ### 3. GitHub-First Project Management
 

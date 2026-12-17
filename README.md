@@ -1,11 +1,12 @@
 # antigravity-review-routing
 
-Global Antigravity governance rules (`GEMINI.md`) and shared routing/quality skills (`skills/workflow-routing/`, `skills/review-routing/`, `skills/engineering-quality/`, `skills/resource-routing/`).
+Shared Antigravity and Codex governance (`GEMINI.md` and its `AGENTS.md` symlink) and shared routing/quality skills (`skills/workflow-routing/`, `skills/review-routing/`, `skills/engineering-quality/`, `skills/resource-routing/`).
 
 ## Structure
 
 ```text
 .
+├── AGENTS.md                              # Native Codex entry → GEMINI.md
 ├── GEMINI.md                              # Global engineering principles, governance links & GitHub-first rules
 ├── agents/
 │   └── ro-reviewer.md                     # Read-only custom agy reviewer agent (excludeDefaultComponents, read_file-only)
@@ -29,7 +30,7 @@ Global Antigravity governance rules (`GEMINI.md`) and shared routing/quality ski
 - **`skills/resource-routing/SKILL.md`**: Requires resource discovery before relevant planning/acquisition, fit-first reuse and authorization. The real resource inventory is private and local, not a repository file.
 - **`skills/review-routing/SKILL.md`**: Routes reviews by risk, complexity, and verifiability across **L1 (Lightweight)**, **L2 (Deep)**, and **L3 (Flagship)** tiers; enforces heterogeneous model families, read-only review policy, 3-round soft / 6-round automatic / 8-round maximum per-gate budgets (one user-authorized extension), and evidence-based resolution.
 - **`agents/ro-reviewer.md`**: Defines the declarative `agy` read-only custom reviewer (`excludeDefaultComponents: true`, `inheritMcp: false`, `tools: [read_file]`), structurally excluding `run_command`, writes/edits, delegation, and workflows.
-- **`skills/review-routing/review-models.yaml`**: Configures four subscription pools and fallback order (**L1/L2:** OpenCode Go → Codex → Kimi; **L3:** Codex Sol High → Antigravity Opus 5.5 High → Kimi; exceptional capability escalation: `codex_astra_max`). OMP retains its strict overlay; `agy` runs `--agent ro-reviewer` in plan/sandbox mode with coordinator-supplied file paths, `read_file`-only `stream-json` auditing, and explicitly documented CLI limitations.
+- **`skills/review-routing/review-models.yaml`**: Configures four subscription pools and fallback order (**L1/L2:** OpenCode Go → Kimi → Codex, **L3:** Antigravity Opus 5.5 High → Kimi → Codex Sol High; exceptional capability escalation: `codex_astra_max`). OMP retains its strict overlay; `agy` runs `--agent ro-reviewer` in plan/sandbox mode with coordinator-supplied file paths, `read_file`-only `stream-json` auditing, and explicitly documented CLI limitations.
 
 ## Prerequisites
 
@@ -55,6 +56,23 @@ ln -sfn "$REPO_DIR/GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
 ```
 
 Before activation, establish or reconcile the owner-approved inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (or another controlled local-only path, e.g. directory mode 0700 and file mode 0600). Preserve existing data, keep the inventory outside Git checkouts and cloud sync with owner-only access (e.g. mode 0600), and never commit the populated inventory, private project state or credentials. Update the inventory when subscriptions or entitlements change; an eligible tier change within the approved Antigravity pool does not require a governance release. The inventory does not override the approved reviewer billing policy or authorize new accounts.
+
+### Codex activation and rollback
+
+Only after owner approval, use the reviewed checkout at the canonical path above. Existing Antigravity links go live when that checkout advances. Record its old commit and back up existing entries including empty files and symlinks before changing anything. Check [Codex instruction precedence](https://developers.openai.com/codex/guides/agents-md/) in the actual Codex home and project. A nonempty home `AGENTS.override.md` wins. Stop on an override, custom instructions or a [skill name collision](https://developers.openai.com/codex/skills/) and reconcile with the owner. Move the backed-up empty home entry aside first. From the approved checkout, with all destinations absent:
+
+```bash
+home="${CODEX_HOME:-$HOME/.codex}"
+mkdir -p "$home" "$HOME/.agents/skills" &&
+ln -s "$PWD/AGENTS.md" "$home/AGENTS.md" &&
+for name in workflow-routing review-routing engineering-quality resource-routing; do
+  ln -s "$PWD/skills/$name" "$HOME/.agents/skills/$name" || break
+done
+```
+
+Keep native Superpowers and Orca installations. Verify all five link targets, including access to the adjacent review manifest. Start fresh Codex and Antigravity sessions in a clean project, check both role principles before file reads, confirm the four skills and test ordinary execution and dispatched work separately. Existing sessions may retain older instructions.
+
+On failure or rollback, remove only links created here after checking their targets and restore the exact previous entries. Point affected Antigravity and Codex links together at a clean checkout of the recorded previous revision where applicable. Verify fresh sessions against the original baseline. Leave permissions, context limits and unrelated skills intact.
 
 ## Maintenance Workflow
 
