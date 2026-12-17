@@ -1,6 +1,6 @@
 # Coordinator manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; Astra Max is a proposed setting.
-version: '1.8.2'
+version: '1.8.3'
 # Static default orchestrator hint only; independence MUST filter by cumulative
 # substantial `author_families` recorded on the artifact/state.
 main_agent: Antigravity
@@ -19,7 +19,7 @@ local_preflight:
   # Default OMP preflight; use invocation-specific commands when provided.
   commands: ['command -v omp', 'omp --version', 'omp --help', 'omp models --help', 'omp config --help']
   requirements:
-    - Verify exact local model selectors, supported effort mappings, authorized account and subscription entitlement. For Astra, prefer max; if unsupported, explicitly update to xhigh only if verified and authorized, otherwise mark unavailable. Never silently downgrade at runtime.
+    - Verify exact local model selectors, supported effort mappings, authorized account and subscription entitlement. For the exceptional text profile codex_astra_max, prefer max; if unsupported, explicitly update to xhigh only if verified and authorized, otherwise mark unavailable. Never silently downgrade at runtime.
     - Verify CLI flags, event format, completion/error semantics and runtime-specific controls. For OMP, verify overlay keys, effective tools and absence of automatic substitution, credential rotation, extra paid usage or auxiliary dispatch. For agy, apply its explicitly accepted limitations and audit contract; never assume unobservable safeguards.
     - Confirm repository access and existing attestation requirements. Reuse verified preflight within a session; recheck after version, model, config or auth changes. No billable probes or auth/global-setting changes without approval.
   on_failure: Skip unverifiable profiles or modes; use only a verified adequate alternative, otherwise BLOCKED.
@@ -57,6 +57,11 @@ review_tiers:
   L3:
     candidates: [agy_opus_55_high, kimi_k31_pro_max, codex_sol_high]
     escalation_candidates: [codex_astra_max]
+
+# Separate visual review type; never a fallback or escalation tier for text reviews.
+review_types:
+  product_experience:
+    candidates: [codex_astra_visual]
 
 # Default OMP tool modes; agy uses ro-reviewer (`read_file`-only) with stream-json auditing.
 tool_modes:
@@ -200,6 +205,37 @@ invocations:
       effective plan mode and `ro-reviewer` discovery before accepting reviews. Do not claim
       stronger enforcement or extra billing visibility.
 
+  codex_visual_review:
+    kind: cli
+    prompt_transport: stdin
+    output_format: jsonl
+    supported_modes: [visual_evidence]
+    # Native media tools: verify the effective names/schema on the installed CLI.
+    allowed_tools: [video_understanding.get_metadata, video_understanding.video_view]
+    preflight_commands: ['command -v codex', 'codex --version', 'codex exec --help']
+    execution: >-
+      Use a fresh ephemeral native Codex read-only session with the selected
+      exact model and approved media only; verify locally supported CLI flags,
+      effective tool access, account entitlement, subscription-only usage and
+      a task-appropriate deadline before invocation. The research-reported starting route
+      is codex exec --skip-git-repo-check --sandbox read-only --ephemeral --json -m
+      with the exact model appended. Choose an adequate verified effort (or
+      verified native default); never pass a manifest sentinel as a CLI value.
+      Do not require persistence mode. For still evidence, use a locally verified
+      direct media input route if supported; never substitute a filename or description.
+      Provide the neutral review prompt literally via stdin and restrict available
+      evidence to the authorized isolated review scope. Permit only the profile's
+      read-only media inspection tools; never run the application from the
+      reviewer. Audit completion, actual model, tool calls and returned visual
+      evidence coverage using the verified event schema before deleting private
+      raw telemetry. Preserve sufficient sanitized coverage evidence and findings;
+      reject missing/truncated material evidence, unauthorized tools, substitutions
+      or unusable verdicts. Correct and validate the evidence parser in a bounded
+      probe before relying on it. Read-only sandbox and retrospective tool audits
+      are not complete tool/network isolation; block if effective controls cannot
+      safely constrain the approved scope. No global configuration changes or paid
+      usage are authorized by this profile.
+
 # Tiers are initial policy choices, not benchmark results. Profiles inherit no default model.
 reviewers:
   go_deepseek_v41_flash:
@@ -283,3 +319,14 @@ reviewers:
     effort: max
     capability_tier: L3
     quota_pool: chatgpt_codex
+  # Visual profile only; not a text L1-L3 candidate.
+  codex_astra_visual:
+    enabled: true
+    provider: openai-codex
+    model: gpt-6.3-astra
+    model_family: openai
+    effort: runtime_default  # native default or locally verified task-appropriate explicit effort
+    review_type: product_experience
+    quota_pool: chatgpt_codex
+    invocation: codex_visual_review
+    mode: visual_evidence

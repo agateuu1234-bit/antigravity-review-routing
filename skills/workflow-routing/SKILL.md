@@ -3,11 +3,11 @@ name: workflow-routing
 description: Select development stages and review gates; manage durable project state, work packages and session recovery for substantial project work.
 ---
 
-# Workflow Routing V1.1.1
+# Workflow Routing V1.1.2
 
 ## 1. Scope
 
-Sections 1–5 govern development changes, not simple read-only queries. Section 6 also applies to substantial research and other ongoing project work without imposing software-development stages on those tasks. Select the minimum sufficient workflow. Respect user instructions, stricter project requirements, permissions and genuine technical prerequisites. Under the shared governance entry, this skill selects stages and preferred practices; native Superpowers governs their execution except for explicit routing overrides. A skipped optional stage is not reinstated solely by a native hard gate, mandatory default prerequisite or next-skill transition. Reuse established requirements and design decisions; if a genuine prerequisite is missing, resolve it before proceeding. Never fabricate artifacts or approvals or waive material user decisions. Resolve or report remaining conflicts; do not edit native skills.
+Sections 1–5 govern software-development changes, not simple read-only queries or operation of an existing product or workflow. Section 6 also applies to substantial research and other ongoing project work without imposing software-development stages on those tasks. Select the minimum sufficient workflow. Respect user instructions, stricter project requirements, permissions and genuine technical prerequisites. Under the shared governance entry, this skill selects stages and preferred practices; native Superpowers governs their execution except for explicit routing overrides. A skipped optional stage is not reinstated solely by a native hard gate, mandatory default prerequisite or next-skill transition. Reuse established requirements and design decisions; if a genuine prerequisite is missing, resolve it before proceeding. Never fabricate artifacts or approvals or waive material user decisions. Resolve or report remaining conflicts; do not edit native skills.
 
 ## 2. Classification
 
@@ -28,12 +28,15 @@ Briefly state the level, reason and required gates in the existing task context.
 | `writing-plans` / formal implementation plan | OPTIONAL | MUST | MUST |
 | Implementation | MUST | MUST | MUST |
 | `verification-before-completion` | MUST | MUST | MUST |
+| Independent Product Experience Review (applicable UI changes only) | MUST (UI) | MUST (UI) | MUST (UI) |
 | Independent Pre-PR Review | MUST | MUST | MUST |
 
 MUST = required; OPTIONAL = coordinator decides. If brainstorming is selected, follow its design and approval requirements and associated spec/plan steps unless explicitly and validly omitted by this routing; never omit a required stage or material approval. Apply these independent gates at every level:
 - Spec Review for every formal spec before implementation planning.
 - Plan Review for every formal plan before coding.
 - Pre-PR Review of the full branch diff before opening/submitting any PR. If no PR is being opened, this gate remains pending, not waived.
+
+**Product Experience Review (UI)** is REQUIRED at every W level for software changes affecting user-facing UI appearance or interaction. After functional verification and before Pre-PR Review or declaring delivery complete, exercise the affected running product and obtain independent visual review via `review-routing`. Reuse valid evidence for the same revision and scope; reverify affected behavior after changes.
 
 Re-review materially revised artifacts. Brief acceptance checklists, investigation notes and informal W1 outlines are not formal specs/plans; never relabel substantive artifacts to evade review. Preserve other required reviews, user decisions, approvals, acceptance criteria and CI. Never claim unperformed verification. When no formal spec is required or produced, writing-plans may cite confirmed user requirements or an accessible requirements record as its source of truth, including for its Spec reference and Global Constraints; do not create a formal spec solely to satisfy the native plan template, and preserve applicable human approvals.
 
@@ -66,7 +69,7 @@ Reassess on material changes. Upgrade directly as needed; complete newly require
 
 When fixes fail to converge, reassess root cause, necessity, scope and strategy before continuing. Obtain user decisions on material scope changes or unresolved requirements. A genuinely new, explicitly approved scope may have new gates; preserve prior records and budgets.
 
-W levels select stages; L tiers select reviewers independently. Follow `review-routing` for all required reviews, including applicable subagent reviews, budgets, escalation, PASS, BLOCKED and record retention. For required independent review gates, review-routing takes precedence over native Superpowers self-review fallbacks, no-re-review instructions and parked-blocker exits; a single independent whole-branch review may satisfy both Superpowers Final Review and Pre-PR Review when scope, reviewed revision, coverage, independence and verification match. Reuse equivalent verification evidence for the same revision and scope; rerun affected checks after material changes. Do not add reviews solely because of W level or reset existing budgets. Do not add orchestration hooks, duplicate tracking systems or state machines. The durable project records in Section 6 are required where applicable, not additional review gates.
+W levels select stages; L tiers select text reviewers independently. Product Experience Review is a distinct review type, not an L tier. Follow `review-routing` for all required reviews, including applicable subagent reviews, budgets, escalation, PASS, BLOCKED and record retention. For required independent review gates, review-routing takes precedence over native Superpowers self-review fallbacks, no-re-review instructions and parked-blocker exits; a single independent whole-branch review may satisfy both Superpowers Final Review and Pre-PR Review when scope, reviewed revision, coverage, independence and verification match. Reuse equivalent verification evidence for the same revision and scope; rerun affected checks after material changes. Do not add reviews solely because of W level or reset existing budgets. Do not add orchestration hooks, duplicate tracking systems or state machines. The durable project records in Section 6 are required where applicable, not additional review gates.
 
 ## 6. Persistent Project State and Session Lifecycle
 
