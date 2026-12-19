@@ -3,7 +3,7 @@ name: workflow-routing
 description: Select development stages and review gates; manage durable project state, work packages and session recovery for substantial project work.
 ---
 
-# Workflow Routing V2.1.1
+# Workflow Routing V2.1.2
 
 ## 1. Scope & Execution Subject
 
@@ -16,7 +16,7 @@ Assess clarity, complexity, impact, risk, reversibility, and verifiability befor
 - **W1 — Fast:** clear requirements/acceptance, localized low-risk easily reversible change, no stricter requirement for added stages.
 - **W2 — Standard:** otherwise, including bounded higher-risk fixes not requiring W3 design.
 
-State level, brief reason, and required gates in the existing task context.
+Classify isolated feasibility checks and technical-route experiments by the experiment's own scope, risk, reversibility, and empirical goal (typically W1 or W2 to obtain real, reproducible data first)—not by the downstream product it informs; this never auto-downgrades an already opened gate's tier, weakens real security/data-consistency/acceptance controls, or lets unverified experimental artifacts ship directly as production features. State level, brief reason, and required gates in the existing task context.
 
 ## 3. Required Stages & Brainstorming Split
 
@@ -58,6 +58,6 @@ Persist and update **before long-running, irreversible, or costly actions, or re
 - Effective original requirements, authorizations, prohibitions, and scope/acceptance provenance;
 - Assigned role and assignment source, active governance version/baseline, work-package scope/dependencies/status;
 - Active Worker assignments (handle, package, workspace/branch, write ownership);
-- Material technical decisions/rationale, cumulative substantive author families and review ledger (`rounds used/limit`, `current-round attempted pools`, `temp-recovery status`, `invocation balance`, `approach: original|replacement`, switch round, remaining recovery balance, `BLOCKED` state), resource usage/remaining limits, blockers, and next actionable step.
+- Material technical decisions/rationale, cumulative substantive author families and review ledger (`rounds used/limit`, `current-round attempted pools`, `temp-recovery status`, `migration-recovery status`, `invocation balance`, `approach: original|replacement`, switch round(s), remaining recovery balance, `BLOCKED` state), resource usage/remaining limits, blockers, and next actionable step.
 
 **Start, compaction, handoff, and continuity:** Reconcile actual workspace, Git branch/commit, and PR state before starting or resuming; after compaction or uncertain continuity, reload this full record before deciding or dispatching. Mark unfinished work `IN_PROGRESS`/`BLOCKED` with pending gates and dirty WIP recorded (never force commits/merges). Advance continuously across explicitly authorized packages within standing limits (including authorized business PR merges per `GEMINI.md` once delivery gates and GitHub server-side protections pass) until reaching an owner milestone, designated manual/owner-reserved gate, or authorization boundary. Reassess session fit naturally at package boundaries and hand off at a safe boundary if context threatens continuity—without fixed compaction thresholds, mandatory per-package session switches, or unofficial hooks.
