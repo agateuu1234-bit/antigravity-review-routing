@@ -3,7 +3,7 @@ name: workflow-routing
 description: Select development stages and review gates; manage durable project state, work packages and session recovery for substantial project work.
 ---
 
-# Workflow Routing V2.1.2
+# Workflow Routing V2.1.3
 
 ## 1. Scope & Execution Subject
 
@@ -38,6 +38,8 @@ Classify isolated feasibility checks and technical-route experiments by the expe
 ## 4. Delegation, Paths & Worker Delivery Loop
 
 Delegate complete deliverable work packages. Provide Workers the minimum sufficient tools within existing permissions (preserve required build, test, and verification tools; never grant unnecessary credentials or GitHub admin). Prefer event waits (`worker_done`/escalations) without polling; approval and progress updates are nonterminal.
+
+**Parallel Dispatch of Independent Work Packages:** Assigned CEOs / Coordinators SHOULD proactively identify independently executable work packages and prioritize parallel dispatch across eligible Workers within existing resource, execution-pool (`resource-routing`; never bypassing pool rules for speed), quota/concurrency, budget, security, and quality constraints to shorten end-to-end project delivery and improve overall execution efficiency. Serialize only when real dependencies, overlapping write ownership, resource/quota limits, or coordination overhead exceeding benefit apply; avoid pointless parallelism. While a task awaits review, CI, or external response, or hits a local blocker, continue advancing other unaffected independent packages. Task splitting, concurrency level, Worker scheduling, and integration strategy are autonomous Coordinator decisions requiring no owner approval. Reuse existing Orca orchestration and workspace/branch isolation (or Path A isolation within the primary pool) without adding new schedulers or reporting flows; all existing W-level workflows, independent review gates, §5 anti-evasion limits, and `GEMINI.md` authority boundaries remain unchanged.
 
 - **Path A (Within pool):** Primary-pool Coordinators use native subagents or `run_workflow`; Workers and standalone executors execute directly (commit or hand off patches before ephemeral `share` workspaces close).
 - **Path B (Orca):** Required for reserved-pool Coordinators delegating execution. Choose Worker, model, effort, isolation, and dependencies explicitly; reuse suitable Workers.
