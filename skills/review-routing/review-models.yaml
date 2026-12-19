@@ -1,6 +1,6 @@
 # Governance review manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; server-side max effort on Astra Max is not independently observable.
-version: '1.9.0'
+version: '1.9.1'
 # Static default orchestrator hint only; independence MUST filter by cumulative
 # substantial `author_families` recorded on the artifact/state.
 main_agent: Antigravity
@@ -70,8 +70,11 @@ tool_modes:
   text_only:
     allowed_tools: []
 
-# Generate a private temporary native OMP settings YAML for each invocation.
-# Verify supported settings; do not silently omit restrictions or edit global settings.
+# Prefer a verified protected fixed native OMP settings YAML matching runtime_overlay
+# (e.g., ~/.omp/review-overlay.yaml, protected by existing write-confirmation/delete-deny/sandbox
+# boundaries rather than chmod alone); fall back to a private temporary YAML outside the repository
+# only when the fixed overlay is absent or unverifiable. Verify supported settings; do not silently
+# omit restrictions or edit global settings.
 runtime_overlay:
   retry:
     enabled: false
@@ -97,7 +100,7 @@ invocations:
       - --cwd
       - '{repository_root}'
       - --config
-      - '{temporary_overlay_path}'
+      - '{overlay_path}'
       - --model
       - '{provider}/{model}'
       - --thinking
@@ -126,11 +129,15 @@ invocations:
       repository_read_only: [--tools, '{comma_separated_verified_allowed_tools}']
       text_only: []
     execution: >-
-      Serialize runtime_overlay to a private temporary YAML outside the repository;
-      substitute its path and the selected profile's exact provider/model/effort.
+      Prefer a verified protected fixed overlay YAML matching runtime_overlay
+      (e.g., ~/.omp/review-overlay.yaml); fall back to serializing runtime_overlay
+      to a private temporary YAML outside the repository only when the fixed overlay
+      is absent or unverifiable.
+      Substitute its path and the selected profile's exact provider/model/effort.
       Insert tool_arguments before --print; retain --no-tools in both modes.
       Pass the prompt literally via stdin (no shell eval), close stdin, capture
-      stdout/stderr and exit code, enforce the deadline, and clean up the overlay.
+      stdout/stderr and exit code, enforce the deadline, and clean up any temporary
+      overlay (never delete a fixed overlay).
       Parse stdout as OMP JSONL events using the locally verified schema, not as
       one JSON object. Inspect completion, terminal errors, reported provider/model,
       effort, substitutions and tool activity where observable. Extract the final
@@ -217,9 +224,12 @@ invocations:
       Use a fresh ephemeral native Codex read-only session with the selected
       exact model and approved media only; verify locally supported CLI flags,
       effective tool access, account entitlement, subscription-only usage and
-      a task-appropriate deadline before invocation. The research-reported starting route
-      is codex exec --skip-git-repo-check --sandbox read-only --ephemeral --json -m
-      with the exact model appended. Choose an adequate verified effort (or
+      a task-appropriate deadline before invocation. The verified starting route is
+      codex exec --skip-git-repo-check --sandbox read-only --ephemeral --json -m
+      <exact_model> --no-subagents --ignore-user-config (never pass --ignore-rules;
+      retain user and project execpolicy .rules files, while --ignore-user-config
+      skips user config.toml plugins/MCP/trust_level without disabling $CODEX_HOME
+      auth or native codex_apps video_understanding). Choose an adequate verified effort (or
       verified native default); never pass a manifest sentinel as a CLI value.
       Do not require persistence mode. For still evidence, use a locally verified
       direct media input route if supported; never substitute a filename or description.
