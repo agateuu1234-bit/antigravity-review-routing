@@ -7,30 +7,30 @@ Shared Antigravity and Codex governance (`GEMINI.md` and its `AGENTS.md` symlink
 ```text
 .
 ├── AGENTS.md                              # Native Codex entry → GEMINI.md
-├── GEMINI.md                              # Global engineering principles, governance links & GitHub-first rules
+├── GEMINI.md                              # Two-layer reserved authority, engineering discipline & GitHub-first rules
 ├── agents/
 │   └── ro-reviewer.md                     # Read-only custom agy reviewer agent (excludeDefaultComponents, read_file-only)
 └── skills/
     ├── engineering-quality/
     │   └── SKILL.md                       # Proportionate design, refactoring, test & verification practices
     ├── workflow-routing/
-    │   └── SKILL.md                       # Adaptive workflow, durable state & session recovery
+    │   └── SKILL.md                       # Worker/standalone workflow routing, brainstorming split & durable state
     ├── resource-routing/
-    │   └── SKILL.md                       # Resource discovery, selection & authorization
+    │   └── SKILL.md                       # Pool delegation, continuous authorization & private-inventory routing
     └── review-routing/
-        ├── SKILL.md                       # Risk-based routing, PASS criteria, escalation & round limits
-        └── review-models.yaml             # Coordinator manifest (v1.8.2) for OMP and agy reviews
+        ├── SKILL.md                       # Risk-based routing, Worker-initiated loop, PASS criteria & bounded recovery
+        └── review-models.yaml             # Review manifest for text and visual reviews
 ```
 
 ## Overview
 
-- **`GEMINI.md`**: Enforces concise engineering discipline, sets Superpowers as methodology with `workflow-routing` governing stage selection and overrides, applies `engineering-quality`, routes all required independent reviews through `review-routing`, and preserves GitHub-first rules.
-- **`skills/engineering-quality/SKILL.md`**: Applies proportionate KISS/YAGNI/DRY/SOLID design, boundary validation, behavior-focused testing, and complexity/maintainability checks within existing stages without adding new gates.
-- **`skills/workflow-routing/SKILL.md`**: Classifies development tasks into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)**; defines MUST/OPTIONAL stage gates, `SHOULD` engineering practices, dynamic escalation without budget resets, Superpowers precedence, and durable project state, work packages, handoff and recovery for substantial work.
-- **`skills/resource-routing/SKILL.md`**: Requires resource discovery before relevant planning/acquisition, fit-first reuse and authorization. The real resource inventory is private and local, not a repository file.
-- **`skills/review-routing/SKILL.md`**: Routes reviews by risk, complexity, and verifiability across **L1 (Lightweight)**, **L2 (Deep)**, and **L3 (Flagship)** tiers; enforces heterogeneous model families, read-only review policy, 3-round soft / 6-round automatic / 8-round maximum per-gate budgets (one user-authorized extension), and evidence-based resolution.
+- **`GEMINI.md`**: Establishes minimal sufficient governance: Owner/CEO Reserved Authority + Worker Default Autonomy, Continuous Authorization, engineering discipline, and routing pointers.
+- **`skills/engineering-quality/SKILL.md`**: Applies proportionate KISS/YAGNI/DRY/SOLID design, boundary validation, behavior-focused testing, and maintainability checks without extra gates.
+- **`skills/workflow-routing/SKILL.md`**: (`V2.1.0`) Routes engineering work into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)** for Workers and standalone executors while retaining Coordinator management/acceptance duties; separates Product vs. Technical brainstorming; allows equivalent whole-branch Final + Pre-PR review reuse; defines complete Worker delivery loops and compact durable state/compaction recovery.
+- **`skills/resource-routing/SKILL.md`**: (`V1.2.1`) Separates general pool/authorization and default-reuse principles from local `RESOURCE_INVENTORY.md` (facts, priorities, reusable UI toolchains) and `review-models.yaml`; enforces reserved-pool Orca delegation.
+- **`skills/review-routing/SKILL.md`**: (`V2.1.0`) Routes **L1/L2/L3** text reviews and UI **Product Experience Reviews**; supports Worker-initiated routine review loops under cumulative independence, unified §5 reporting, single temporary-outage recovery, and bounded recovery (`3->8` CEO + `1x` structural replacement `<= 12`; standalone `6+2`).
 - **`agents/ro-reviewer.md`**: Defines the declarative `agy` read-only custom reviewer (`excludeDefaultComponents: true`, `inheritMcp: false`, `tools: [read_file]`), structurally excluding `run_command`, writes/edits, delegation, and workflows.
-- **`skills/review-routing/review-models.yaml`**: Configures four subscription pools and fallback order (**L1/L2:** OpenCode Go → Kimi → Codex, **L3:** Antigravity Opus 5.5 High → Kimi → Codex Sol High; exceptional capability escalation: `codex_astra_max`). OMP retains its strict overlay; `agy` runs `--agent ro-reviewer` in plan/sandbox mode with coordinator-supplied file paths, `read_file`-only `stream-json` auditing, and explicitly documented CLI limitations.
+- **`skills/review-routing/review-models.yaml`**: (`1.9.0`) Configures subscription pools and fallback order (**L1/L2:** OpenCode Go → Kimi → Codex, **L3:** Antigravity Opus 5.5 High → Kimi → Codex Sol High; sole exceptional L3 escalation: `codex_astra_max` on `gpt-6.3-astra / max`; visual route: `codex_astra_visual`).
 
 ## Prerequisites
 
@@ -55,11 +55,11 @@ ln -sfn "$REPO_DIR/agents/ro-reviewer.md" "$HOME/.gemini/config/agents/ro-review
 ln -sfn "$REPO_DIR/GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
 ```
 
-Before activation, establish or reconcile the owner-approved inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (or another controlled local-only path, e.g. directory mode 0700 and file mode 0600). Preserve existing data, keep the inventory outside Git checkouts and cloud sync with owner-only access (e.g. mode 0600), and never commit the populated inventory, private project state or credentials. Update the inventory when subscriptions or entitlements change; an eligible tier change within the approved Antigravity pool does not require a governance release. The inventory does not override the approved reviewer billing policy or authorize new accounts.
+Keep the owner-approved local inventory at `~/.local/share/agent-governance/RESOURCE_INVENTORY.md` (outside Git and cloud sync, dir `0700`, file `0600`) for live subscription facts, execution-pool ranking, and reusable UI toolchain references; stage any release updates per Codex activation below before switching live, and never commit populated inventories, private state, or credentials. Tier changes within the approved Antigravity pool need only inventory reconciliation, not a governance release.
 
 ### Codex activation and rollback
 
-Only after owner approval, use the reviewed checkout at the canonical path above. Existing Antigravity links go live when that checkout advances. Record its old commit and back up existing entries including empty files and symlinks before changing anything. Check [Codex instruction precedence](https://developers.openai.com/codex/guides/agents-md/) in the actual Codex home and project. A nonempty home `AGENTS.override.md` wins. Stop on an override, custom instructions or a [skill name collision](https://developers.openai.com/codex/skills/) and reconcile with the owner. Move the backed-up empty home entry aside first. From the approved checkout, with all destinations absent:
+Before advancing the live symlinked checkout, record the actual live `HEAD` commit (of currently approved `main`), back up existing entries (including `RESOURCE_INVENTORY.md`, any pre-existing Codex profiles/entries/symlinks, and empty files), prepare local inventory updates without changing the active inventory prematurely, check [Codex instruction precedence](https://developers.openai.com/codex/guides/agents-md/) and [skill collisions](https://developers.openai.com/codex/skills/), stop if a nonempty home `AGENTS.override.md` or collision exists, complete isolated verification without interrupting active sessions, and confirm in-flight sessions are at a safe handoff point. Only after owner approval and PR merge, advance the live canonical path on approved `main` together with the prepared inventory (Antigravity links update cleanly; with Codex destinations clear, create symlinks):
 
 ```bash
 home="${CODEX_HOME:-$HOME/.codex}"
@@ -70,12 +70,12 @@ for name in workflow-routing review-routing engineering-quality resource-routing
 done
 ```
 
-Keep native Superpowers and Orca installations. Verify all five link targets, including access to the adjacent review manifest. Start fresh Codex and Antigravity sessions in a clean project, check both role principles before file reads, confirm the four skills and test ordinary execution and dispatched work separately. Existing sessions may retain older instructions.
+Keep native Superpowers and Orca intact. Optional CEO runtime preference (`ceo.config.toml` setting `[agents] enabled = false`) is strictly a local-only file outside this repo (e.g., `~/.codex/ceo.config.toml`) activated ONLY via explicit `codex -p ceo` after verifying keys locally; it is a soft runtime preference (not an OS lock), grants no CEO role (`GEMINI.md`), and does not replace `resource-routing` Execution pools. Verify all symlink targets and test ordinary execution vs. dispatched CEO/Worker work in clean sessions. Existing sessions may retain older instructions.
 
-On failure or rollback, remove only links created here after checking their targets and restore the exact previous entries. Point affected Antigravity and Codex links together at a clean checkout of the recorded previous revision where applicable. Verify fresh sessions against the original baseline. Leave permissions, context limits and unrelated skills intact.
+On rollback, revert **every release commit merged since the recorded pre-activation baseline (newest first)** via protected-branch PR (treating that prior baseline strictly as comparison reference, preserving unrelated subsequent commits), verify link targets before restoring pre-activation backups while preserving unrelated dated inventory facts recorded after activation (removing only newly created files/links/fragment sections), verify fresh Codex and Antigravity sessions against the restored baseline, and leave unrelated settings, permissions, and context thresholds intact.
 
 ## Maintenance Workflow
 
-- Develop changes on dedicated branches (never commit directly to `main`) and merge via Pull Requests.
+- Keep the live symlinked checkout on approved `main`; develop and review governance changes in a separate worktree or clone outside the live path (preserving `AGENTS.md -> GEMINI.md`, delivering via PRs). Supply draft governance files strictly as staged passive data copies outside the worktree so Coordinator and Reviewer sessions never auto-load unapproved `AGENTS.md`/`GEMINI.md`.
 - Run applicable runtime preflight when modifying `review-models.yaml` (`omp --version`, `omp usage`, `omp models <provider> --json`; `agy --version`, `agy models`, `agy agents`).
-- Never commit API keys, OAuth tokens, raw reviewer event captures, or local environment reports.
+- Never commit API keys, OAuth tokens, raw reviewer event captures, or private inventory files.

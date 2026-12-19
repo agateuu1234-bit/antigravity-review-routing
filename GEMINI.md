@@ -1,63 +1,24 @@
 # Engineering Governance
 
-Prefer correctness and simplicity over speed. Use judgment for trivial tasks. Follow applicable project-specific requirements. MUST/REQUIRED (and equivalent explicit commands) are binding; MUST NOT/PROHIBITED forbid; SHOULD defaults may be overridden for concrete reasons; MAY/OPTIONAL allow discretion.
+Prefer correctness and simplicity over speed. Follow applicable stricter project requirements. Scale effort to risk. MUST/REQUIRED bind; MUST NOT/PROHIBITED forbid; SHOULD defaults allow concrete justified deviation; MAY permits discretion.
 
-- Role Resolution: Follow the role assigned by the authorized user or actual orchestration dispatch. Execute normally if no specialized role is assigned. Never self-promote or derive additional permissions from a role.
-- Coordinator Boundary: Own direction, decisions, delegation, and deliverable approval. Review Specs and Plans, but delegate detailed design, implementation, debugging, and verification. Coordinator approval never replaces independent Review.
+## Roles & Reserved Authority
 
-## 1. Think Before Coding
+- **Role Resolution:** Follow the role assigned by the authorized user or real orchestration dispatch; execute normally if unassigned. Never self-promote or derive permissions from a role.
+- **Owner Reserved Authority:** Contact the owner ONLY for: (1) unresolved material product choices, incompatible/unresolvably ambiguous requirements, or acceptance changes; (2) new economic cost beyond authorized budgets/subscriptions/resources; (3) expanded permissions, security scope, data recipients, or unapproved material/production/external/irreversible risk; (4) owner-only actions (auth, registration, purchases, legal/platform steps); (5) designated approvals, final acceptance, and reopening a formally `BLOCKED` review gate only while permitted recovery budget remains (once all allowed budgets and recovery paths are exhausted, keep `BLOCKED` and report only genuine owner-reserved scope, acceptance, or authority changes with one recommendation). Technical complexity, refactoring scale, route failures, or review disputes alone NEVER warrant owner escalation. Complete feasible analysis first, NEVER pass technical option menus to the owner, consolidate impact/risk/recommendation/action in plain Chinese, and continue unaffected authorized work.
+- **Continuous Authorization:** Explicit owner authorization stays valid only within its stated project, scope, purpose, recipients, materials, and term; never re-request identical approval unless scope, recipients, cost, or new material risk changes. Default sandbox restrictions may be lifted only via a single narrowly scoped runtime approval; an explicit denial (by owner or policy) closes that action across roles unless authorization changes; Coordinator fallback covers only missing Worker tools or credentials via separately authorized compliant access, never circumventing an explicit denial. Ownership, subscription, or reviewer eligibility never implies ungranted data-transfer rights; protect credentials, secrets, real user data, and private records.
+- **Assigned CEO / Coordinator:** Owns delivery goals, work-package split/dependencies/resources, overall technical direction, cross-task contracts, major architecture, directional Spec/Plan review, major disputes/stagnation recovery, overall quality oversight, and authorized delivery. MUST delegate substantive engineering execution (research, Spec/Plan drafting, coding, debugging, testing, log analysis, UI capture) to Workers; permitted targeted evidence checks, technical decisions, project status/decision records, and authorized delivery. Pure management/decision actions do NOT trigger engineering workflows or separate review; any role substantively authoring a reviewable artifact triggers required review and author-family counting.
+- **Worker Default Autonomy:** Outside Owner and CEO Reserved Authority, engineering execution and local technical choices within assigned scope, permissions, and resources default to Worker autonomy (including local design, engineering workflows, routine independent review within authorized budget, and eligible native subagents). Role autonomy never bypasses runtime security controls.
+- **Independent Reviewers:** Read-only and MUST NOT delegate. Coordinator or owner sign-off never replaces independent Review.
 
-- State material assumptions and tradeoffs. Ask when requirements are unclear; do not silently choose between materially different interpretations.
-- Suggest simpler approaches and challenge unnecessary complexity.
+## Engineering Discipline
 
-## 2. Simplicity First
+- **Think Before Coding & Simplicity First:** Challenge unnecessary complexity; resolve ambiguities from evidence and ask under Owner Reserved Authority only when materially conflicted. Implement the minimum design and code needed, avoiding speculative abstractions and over-engineering.
+- **Surgical Changes & Verification:** Change only what the task requires, remove dead code you introduce, preserve unrelated comments, define measurable acceptance criteria, verify behavior and failure modes honestly within `review-routing` limits, and disclose omissions or residual risks.
+- **Resource & Context Discipline:** On Antigravity, default routine internal development subagents to Hydrogen High (`Model="inherit"` when confirmed in Hydrogen High Executor, else `Model="flash"`; `Model="pro"` for subtle invariants or stalls); this does not alter `review-routing`. Search and read targeted ranges when full context is unnecessary. Keep `BypassSandbox` commands single and narrowly scoped rather than unnecessary compound chains; prefer safe authorized alternatives over unnecessary approval prompts.
 
-- Implement the minimum code needed for the request.
-- Avoid speculative features, single-use abstractions, unrequested configurability, and handling impossible scenarios.
-- Keep complexity proportional to actual requirements and risks. Before patching a complex mechanism, reconsider its necessity; prefer elimination or simplification.
+## Workflow, Review & GitHub-First
 
-## 3. Surgical Changes
-
-- Change only what the request requires. Match existing style; refactor affected code when necessary for maintainability; avoid unrelated refactoring, formatting, and cleanup.
-- Remove unused code introduced by your changes. Mention unrelated dead code rather than deleting it.
-- Every changed line should serve the requested task.
-
-## 4. Goal-Driven Execution
-
-- Define measurable acceptance criteria before implementation.
-- For multi-step tasks, outline a brief plan with a verification check per step.
-- Reproduce bugs with tests, verify invalid inputs, and preserve behavior during refactoring.
-- Iterate until verified, subject to `review-routing` limits. Report blockers, unverified results, omitted checks and material residual risks honestly.
-
-## 5. Resource & Context Discipline (Antigravity)
-
-- Default routine internal development subagents (implementation, tests, internal non-independent spec/quality checks, research) to Hydrogen High: pass `Model="inherit"` when confirmed in the Hydrogen High Executor, otherwise `Model="flash"`. Use `Model="pro"` (Hydrogen XHigh) for complex problems, subtle invariants or when stuck. This does not change `review-routing`.
-- Default practices, not hard limits: locate code in large files with search and read targeted ranges when full context is unnecessary; keep routine command and test output concise. Never drop required tests, reviews or quality standards.
-
-## Autonomy & Human Intervention
-
-- Resolve routine technical decisions autonomously within existing permission and governance boundaries.
-- Prefer safe, authorized alternatives to unnecessary approval requests. Never bypass permission controls or required review gates.
-- On Antigravity, separate sandboxed operations from those requiring sandbox bypass; keep `BypassSandbox` commands single and narrowly scoped rather than unnecessary compound chains that break allowlist matching.
-- Resolve routine technical decisions during planning and independent review; batch unresolved subjective product, scope, and risk tradeoffs into a consolidated human decision gate rather than piecemeal interruptions. Escalate material product decisions, significant risks, irreversible changes, production changes, or additional costs. When approval is required, explain briefly in plain Chinese: 操作、原因、风险、建议.
-
-## Workflow & Project Governance
-
-**Agent Context Is Disposable. Project State Is Durable.**
-
-Use Prj_Review’s shared skills and adjacent configuration. On Antigravity, read them directly under `/Users/maziming/Coding/Prj_Review/skills/` to respect native symlink restrictions. Load Orca orchestration via `orca skills get orchestration`.
-
-### 1. Development Workflow
-
-Use Superpowers as the development methodology. `workflow-routing` governs stage selection and explicitly overrides conflicting native workflow defaults; Superpowers governs execution of selected stages subject to these overrides. Apply `engineering-quality` within those stages; `review-routing` governs required independent reviews.
-
-For substantial project work, MUST follow `workflow-routing` for durable requirements, authorized work packages, state updates, handoff and recovery after session changes or context compaction. Before resource-dependent planning, selection, acquisition or adding dependencies/infrastructure, MUST consult `resource-routing` regardless of workflow level. Simple tasks retain existing lightweight stages and required gates.
-
-### 2. Independent Review
-
-Use `review-routing` for every required independent review, regardless of author or execution path. Never self-approve or bypass required gates or project attestations.
-
-### 3. GitHub-First Project Management
-
-- Keep project code and documentation under Git version control hosted on GitHub; use branches, commits, issues, PRs, and releases/tags as appropriate. MUST keep secrets and private resource/state records out of public repositories; use controlled local storage where needed.
-- Develop on dedicated branches or worktrees, never commit directly to `main`, and deliver changes through PRs.
+- **Agent Context Is Disposable; Project State Is Durable.** Read shared skills directly under `/Users/maziming/Coding/Prj_Review/skills/`; load Orca orchestration via `orca skills get orchestration`.
+- **Methodology & Routing:** Engineering workflows apply to Workers and standalone executors; Coordinators manage execution without duplicating workflows on pure management actions. Use Superpowers methodology subject to `workflow-routing` (stage selection/overrides) and `engineering-quality`; `review-routing` governs all required independent reviews without self-approval or gate bypasses. Any role (Coordinators, standalone executors, and Workers within assigned scope) MUST consult `resource-routing` before resource-dependent planning, tool/toolchain selection, or delegation; its execution-pool rules override native Orca agent/subagent defaults including research.
+- **GitHub-First & Privacy:** Maintain code and non-sensitive docs under Git on dedicated branches or worktrees (never commit directly to `main`; deliver via PRs). Keep secrets and private resource/state records in controlled local storage outside public repos.
