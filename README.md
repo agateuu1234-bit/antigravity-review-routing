@@ -30,7 +30,7 @@ Shared Antigravity and Codex governance (`GEMINI.md` and its `AGENTS.md` symlink
 - **`skills/resource-routing/SKILL.md`**: (`V1.2.1`) Separates general pool/authorization and default-reuse principles from local `RESOURCE_INVENTORY.md` (facts, priorities, reusable UI toolchains) and `review-models.yaml`; enforces reserved-pool Orca delegation.
 - **`skills/review-routing/SKILL.md`**: (`V2.3.0`) Routes **L1/L2/L3** text reviews and UI **Product Experience Reviews**; supports Worker-initiated routine review loops under cumulative independence, unified §5 reporting, single temporary-outage recovery, unified `8`-round hard cap with progressive `R1–R8` Coordinator intervention, autonomous post-`BLOCKED` technical disposition, legacy-allowance preservation (no new migration exceptions), and standalone `6+2`.
 - **`agents/ro-reviewer.md`**: Defines the declarative `agy` read-only custom reviewer (`excludeDefaultComponents: true`, `inheritMcp: false`, `tools: [read_file]`), structurally excluding `run_command`, writes/edits, delegation, and workflows.
-- **`skills/review-routing/review-models.yaml`**: (`1.9.0`) Configures subscription pools and fallback order (**L1/L2:** OpenCode Go → Kimi → Codex, **L3:** Antigravity Opus 5.5 High → Kimi → Codex Sol High; sole exceptional L3 escalation: `codex_astra_max` on `gpt-6.3-astra / max`; visual route: `codex_astra_visual`).
+- **`skills/review-routing/review-models.yaml`**: (`1.9.1`) Configures subscription pools and fallback order (**L1/L2:** OpenCode Go → Kimi → Codex, **L3:** Antigravity Opus 5.5 High → Kimi → Codex Sol High; sole exceptional L3 escalation: `codex_astra_max` on `gpt-6.3-astra / max`; visual route: `codex_astra_visual`).
 
 ## Prerequisites
 
