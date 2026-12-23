@@ -9,6 +9,7 @@ Shared Antigravity and Codex governance (`GEMINI.md` and its `AGENTS.md` symlink
 ├── AGENTS.md                              # Native Codex entry → GEMINI.md
 ├── GEMINI.md                              # Two-layer reserved authority, engineering discipline & GitHub-first rules
 ├── agents/
+│   ├── ceo-coordinator.md                 # Optional Antigravity Orca Path B CEO agent (excludes native subagents/workflows)
 │   └── ro-reviewer.md                     # Read-only custom agy reviewer agent (excludeDefaultComponents, read_file-only)
 └── skills/
     ├── engineering-quality/
@@ -26,9 +27,10 @@ Shared Antigravity and Codex governance (`GEMINI.md` and its `AGENTS.md` symlink
 
 - **`GEMINI.md`**: Establishes minimal sufficient governance: Owner/CEO Reserved Authority + Worker Default Autonomy, Continuous Authorization (including default business-project delivery and minimum-necessary independent-reviewer sharing for personal and business projects with authorized Reviewers in `review-models.yaml`), autonomous CEO post-`BLOCKED` technical disposition within approved scope, engineering discipline, and routing pointers.
 - **`skills/engineering-quality/SKILL.md`**: Applies proportionate KISS/YAGNI/DRY/SOLID design, boundary validation, behavior-focused testing, and maintainability checks without extra gates.
-- **`skills/workflow-routing/SKILL.md`**: (`V2.3.0`) Routes engineering work into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)** (with proportionate W1/W2 experiment classification) for Workers and standalone executors while retaining Coordinator management/acceptance duties; prioritizes autonomous parallel dispatch of independent work packages within existing resource/pool/quota/security/quality constraints; separates Product vs. Technical brainstorming; reinforces stage boundaries; allows equivalent whole-branch Final + Pre-PR review reuse; includes minimal Orca authorization-wait compatibility; permits autonomous post-`BLOCKED` independent-unit reorganization within approved scope with anti-evasion boundaries; defines complete Worker delivery loops and compact durable state/compaction recovery.
+- **`skills/workflow-routing/SKILL.md`**: (`V2.3.1`) Routes engineering work into **W1 (Fast)**, **W2 (Standard)**, or **W3 (Full)** (with proportionate W1/W2 experiment classification) for Workers and standalone executors while retaining Coordinator management/acceptance duties; prioritizes autonomous parallel dispatch of independent work packages within existing resource/pool/quota/security/quality constraints; separates Product vs. Technical brainstorming; reinforces stage boundaries; allows equivalent whole-branch Final + Pre-PR review reuse; includes minimal Orca authorization-wait compatibility; permits autonomous post-`BLOCKED` independent-unit reorganization within approved scope with anti-evasion boundaries; defines complete Worker delivery loops and compact durable state/compaction recovery.
 - **`skills/resource-routing/SKILL.md`**: (`V1.2.1`) Separates general pool/authorization and default-reuse principles from local `RESOURCE_INVENTORY.md` (facts, priorities, reusable UI toolchains) and `review-models.yaml`; enforces reserved-pool Orca delegation.
 - **`skills/review-routing/SKILL.md`**: (`V2.4.0`) Routes **L1/L2/L3** text reviews and UI **Product Experience Reviews**; supports Worker-initiated routine review loops under cumulative independence, unified §5 reporting, single temporary-outage recovery, unified `8`-round hard cap with progressive `R1–R8` Coordinator intervention, autonomous post-`BLOCKED` technical disposition, legacy-allowance preservation (no new migration exceptions), and standalone `6+2`.
+- **`agents/ceo-coordinator.md`**: Defines the optional declarative `agy` CEO/Coordinator agent (`excludeDefaultComponents: true`, `inheritMcp: false`, excluding native subagents, `run_workflow`, `swarm`, and `call_mcp_tool`) for Orca Path B orchestration and Run handover; does not affect normal Antigravity Workers or force Path B globally.
 - **`agents/ro-reviewer.md`**: Defines the declarative `agy` read-only custom reviewer (`excludeDefaultComponents: true`, `inheritMcp: false`, `tools: [read_file]`), structurally excluding `run_command`, writes/edits, delegation, and workflows.
 - **`skills/review-routing/review-models.yaml`**: (`1.9.1`) Configures subscription pools and fallback order (**L1/L2:** OpenCode Go → Kimi → Codex, **L3:** Antigravity Opus 5.5 High → Kimi → Codex Sol High; sole exceptional L3 escalation: `codex_astra_max` on `gpt-6.3-astra / max`; visual route: `codex_astra_visual`).
 
@@ -51,6 +53,7 @@ ln -sfn "$REPO_DIR/skills/workflow-routing/SKILL.md" "$HOME/.gemini/config/skill
 ln -sfn "$REPO_DIR/skills/resource-routing/SKILL.md" "$HOME/.gemini/config/skills/resource-routing/SKILL.md"
 ln -sfn "$REPO_DIR/skills/review-routing/SKILL.md" "$HOME/.gemini/config/skills/review-routing/SKILL.md"
 ln -sfn "$REPO_DIR/skills/review-routing/review-models.yaml" "$HOME/.gemini/config/skills/review-routing/review-models.yaml"
+ln -sfn "$REPO_DIR/agents/ceo-coordinator.md" "$HOME/.gemini/config/agents/ceo-coordinator.md"
 ln -sfn "$REPO_DIR/agents/ro-reviewer.md" "$HOME/.gemini/config/agents/ro-reviewer.md"
 ln -sfn "$REPO_DIR/GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
 ```
