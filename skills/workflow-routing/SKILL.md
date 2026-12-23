@@ -3,7 +3,7 @@ name: workflow-routing
 description: Select development stages and review gates; manage durable project state, work packages and session recovery for substantial project work.
 ---
 
-# Workflow Routing V2.3.0
+# Workflow Routing V2.3.1
 
 ## 1. Scope & Execution Subject
 
@@ -41,8 +41,8 @@ Delegate complete work packages per `GEMINI.md`, providing minimum sufficient to
 
 **Parallel Dispatch of Independent Work Packages:** Coordinators SHOULD prioritize parallel dispatch of independent packages within existing resource, execution-pool (`resource-routing`), quota, budget, security, and quality limits; serialize only for real dependencies, overlapping writes, resource limits, or net negative coordination cost. Continue advancing unaffected independent packages while a task awaits review, CI, external response, reviewer quota recovery, or a local blocker. Reuse existing Orca orchestration and workspace/branch isolation (or Path A within the primary pool) without adding new schedulers or reporting flows.
 
-- **Path A (Within pool):** Primary-pool Coordinators use native subagents or `run_workflow`; Workers and standalone executors execute directly (commit or hand off patches before ephemeral `share` workspaces close).
-- **Path B (Orca):** Required for reserved-pool Coordinators delegating execution. Choose Worker, model, effort, isolation, and dependencies explicitly; reuse suitable Workers.
+- **Path A (Within pool):** Primary-pool Coordinators (unless operating on Orca Path B, e.g. `--agent ceo-coordinator`) may use native subagents or `run_workflow`; Workers and standalone executors execute directly (commit or hand off patches before ephemeral `share` workspaces close).
+- **Path B (Orca):** Required for reserved-pool Coordinators, and optionally supported for primary-pool Coordinators (e.g., Antigravity `--agent ceo-coordinator` or taking over an existing Orca Run). Choose work-package split, Worker, model, effort, concurrency, isolation, and dependencies autonomously within `resource-routing`, budget, quota, security, and quality constraints (no fixed Worker model/effort); reuse suitable Workers.
 - **Orca Authorization-Wait Compatibility (Path B):** Normal Worker execution, progress updates, and `worker_done` stay on native Orca event waits without extra approvals or synchronous waits. Only when a Worker genuinely needs a Coordinator decision or authorization (e.g., `R4+` review budget, disputes, or scope/blocker rulings), prefer Orca's locally verified bounded blocking wait (`orca orchestration ask --wait --timeout-ms 900000`, or non-blocking `ask` followed by `orca orchestration check --wait --timeout-ms 900000` / `ask --resume <id> --wait`) rather than relying on async PTY wake alone. Unanswered requests, wait timeouts, Coordinator pauses, or `told: unanswered` status notices NEVER constitute authorization—preserve original authorization boundaries and never self-approve. Only after confirming normal communication cannot recover may the Coordinator stop the stuck Worker and dispatch a replacement on the same Task/branch while preserving task lineage, committed work, standing authorization, and cumulative §5 review ledgers/budgets (never resetting counts). Do not add message middleware, polling scripts, hooks, or daemons.
 - **Path C (Optional watching):** Verified Orca Automations only (`watch-pr` requires a bot GitHub connector).
 
