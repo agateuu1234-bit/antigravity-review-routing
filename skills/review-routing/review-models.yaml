@@ -133,24 +133,35 @@ invocations:
       as its expanded absolute path (e.g., <HOME>/.omp/review-overlay.yaml, never
       unexpanded ~ or $HOME); fall back to serializing runtime_overlay to a private
       temporary YAML outside the repository only when the fixed overlay is absent or
-      unverifiable.
+      unverifiable and verified local policy explicitly permits that temporary path
+      (otherwise treat the route as unavailable without requesting broader permission).
       Substitute its expanded absolute path and the selected profile's exact
-      provider/model/effort. Pass {repository_root} as an absolute workspace path,
-      single-quoted ('...') when containing spaces or non-ASCII characters (never
-      double-quoted).
+      provider/model/effort.
+      With direct argv execution, pass each expanded absolute path verbatim as one
+      element without shell quoting. In POSIX shell command strings, never double-quote
+      any path and never pass unexpanded ~ or $HOME: pass {repository_root} unquoted
+      only for plain safe ASCII paths, or single-quoted ('...') when containing spaces
+      or non-ASCII characters (no apostrophes); pass the fixed overlay path unquoted
+      as <HOME>/.omp/review-overlay.yaml; and pass <private_prompt_file> unquoted
+      from a private non-dot path outside the repository (or single-quoted only if
+      verified local policy allows) with no spaces, apostrophes, traversal, or shell
+      metacharacters. Treat any unsupported path form (e.g., apostrophes, newlines,
+      control/metacharacters, or unpermitted overlay paths) as unavailable without
+      requesting broader permission.
       Insert tool_arguments immediately between --mode json and --print; retain
       --no-tools in both modes.
-      Use single-quoted inline --append-system-prompt '...' (if a locally verified
-      policy uses an existing readable file path instead, confirm readability
-      beforehand because omp 19.1.1 silently falls back to literal text on missing
-      files).
+      Always use single-quoted inline --append-system-prompt '...' (do not pass a
+      file path, because omp 19.1.1 silently falls back to using the pathname as
+      literal prompt text on read failure instead of failing closed).
       Pass the prompt literally via a single stdin redirection < <private_prompt_file>
-      from a private non-dot path outside the repository (no shell eval, no pipes |,
-      no stdout/stderr redirections > or 2>, no compound chains && or ;), capturing
-      stdout/stderr and exit code directly via the tool runner, enforcing the deadline,
-      and cleaning up only temporary files/overlays (never delete a fixed overlay).
-      (@<prompt_file> is a verified omp 19.1.1 native file-reading alternative, up to
-      5 MiB and wrapped in <file name="...">, only when matched by local policy.)
+      (no shell eval, no pipes |, no stdout/stderr redirections > or 2>, no compound
+      chains && or ;), capturing stdout/stderr and exit code directly via the tool
+      runner, enforcing the deadline, and cleaning up only temporary files/overlays
+      (never delete a fixed overlay).
+      (@<prompt_file> is a verified omp 19.1.1 native alternative that replaces stdin
+      redirection—never combined with it—reads up to 5 MiB, fails loudly when missing,
+      and exposes the absolute filename in its <file name="..."> wrapper; use it only
+      when matched by verified local policy.)
       Parse stdout as OMP JSONL events using the locally verified schema, not as
       one JSON object. Inspect completion, terminal errors, reported provider/model,
       effort, substitutions and tool activity where observable. Extract the final
