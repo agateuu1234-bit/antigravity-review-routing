@@ -1,6 +1,6 @@
 # Governance review manifest; not native runtime configuration.
 # Candidate IDs/efforts require local verification; server-side max effort on Astra Max is not independently observable.
-version: '1.9.1'
+version: '1.9.2'
 # Static default orchestrator hint only; independence MUST filter by cumulative
 # substantial `author_families` recorded on the artifact/state.
 main_agent: Antigravity
@@ -71,7 +71,7 @@ tool_modes:
     allowed_tools: []
 
 # Prefer a verified protected fixed native OMP settings YAML matching runtime_overlay
-# (e.g., ~/.omp/review-overlay.yaml, protected by existing write-confirmation/delete-deny/sandbox
+# (e.g., expanded absolute <HOME>/.omp/review-overlay.yaml—never unexpanded ~ or $HOME—, protected by existing write-confirmation/delete-deny/sandbox
 # boundaries rather than chmod alone); fall back to a private temporary YAML outside the repository
 # only when the fixed overlay is absent or unverifiable. Verify supported settings; do not silently
 # omit restrictions or edit global settings.
@@ -129,15 +129,28 @@ invocations:
       repository_read_only: [--tools, '{comma_separated_verified_allowed_tools}']
       text_only: []
     execution: >-
-      Prefer a verified protected fixed overlay YAML matching runtime_overlay
-      (e.g., ~/.omp/review-overlay.yaml); fall back to serializing runtime_overlay
-      to a private temporary YAML outside the repository only when the fixed overlay
-      is absent or unverifiable.
-      Substitute its path and the selected profile's exact provider/model/effort.
-      Insert tool_arguments before --print; retain --no-tools in both modes.
-      Pass the prompt literally via stdin (no shell eval), close stdin, capture
-      stdout/stderr and exit code, enforce the deadline, and clean up any temporary
-      overlay (never delete a fixed overlay).
+      Prefer a verified protected fixed overlay YAML matching runtime_overlay passed
+      as its expanded absolute path (e.g., <HOME>/.omp/review-overlay.yaml, never
+      unexpanded ~ or $HOME); fall back to serializing runtime_overlay to a private
+      temporary YAML outside the repository only when the fixed overlay is absent or
+      unverifiable.
+      Substitute its expanded absolute path and the selected profile's exact
+      provider/model/effort. Pass {repository_root} as an absolute workspace path,
+      single-quoted ('...') when containing spaces or non-ASCII characters (never
+      double-quoted).
+      Insert tool_arguments immediately between --mode json and --print; retain
+      --no-tools in both modes.
+      Use single-quoted inline --append-system-prompt '...' (if a locally verified
+      policy uses an existing readable file path instead, confirm readability
+      beforehand because omp 19.1.1 silently falls back to literal text on missing
+      files).
+      Pass the prompt literally via a single stdin redirection < <private_prompt_file>
+      from a private non-dot path outside the repository (no shell eval, no pipes |,
+      no stdout/stderr redirections > or 2>, no compound chains && or ;), capturing
+      stdout/stderr and exit code directly via the tool runner, enforcing the deadline,
+      and cleaning up only temporary files/overlays (never delete a fixed overlay).
+      (@<prompt_file> is a verified omp 19.1.1 native file-reading alternative, up to
+      5 MiB and wrapped in <file name="...">, only when matched by local policy.)
       Parse stdout as OMP JSONL events using the locally verified schema, not as
       one JSON object. Inspect completion, terminal errors, reported provider/model,
       effort, substitutions and tool activity where observable. Extract the final
